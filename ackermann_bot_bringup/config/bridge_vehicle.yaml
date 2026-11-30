@@ -1,0 +1,124 @@
+# Gazebo (Ignition Fortress) <-> ROS 2 Humble bridge: clock, sensors, odometry/TF, joint states
+# and the actuator commands of ackermann_bot_control.
+# Used by: ros2 run ros_gz_bridge parameter_bridge --ros-args -p config_file:=<this file>
+#
+# Frame ids come from <ignition_frame_id> in models/ackermann_bot/model.sdf and need the
+# static transforms in launch/sim.launch.py (SENSOR_TFS):
+#   lidar_link, camera_link_optical (child of camera_link), imu_link, gps_link
+# Topic names are common practice (no REP defines them) except the IMU names of REP-145.
+
+# Simulation clock (all ROS nodes run with use_sim_time:=true)
+- ros_topic_name: "/clock"
+  gz_topic_name: "/clock"
+  ros_type_name: "rosgraph_msgs/msg/Clock"
+  gz_type_name: "ignition.msgs.Clock"
+  direction: GZ_TO_ROS
+
+- ros_topic_name: "/joint_states"
+  gz_topic_name: "/vehicle_blue/joint_states"
+  ros_type_name: "sensor_msgs/msg/JointState"
+  gz_type_name: "ignition.msgs.Model"
+  direction: GZ_TO_ROS
+
+# 3D lidar, 16 rings, 10 Hz (frame_id = lidar_link)
+- ros_topic_name: "/lidar/points"
+  gz_topic_name: "/lidar/points"
+  ros_type_name: "sensor_msgs/msg/PointCloud2"
+  gz_type_name: "ignition.msgs.PointCloudPacked"
+  direction: GZ_TO_ROS
+
+# RGB camera, 640x480, 30 Hz (frame_id = camera_link_optical, REP-103 optical frame)
+- ros_topic_name: "/camera/image_raw"
+  gz_topic_name: "/camera/image_raw"
+  ros_type_name: "sensor_msgs/msg/Image"
+  gz_type_name: "ignition.msgs.Image"
+  
+  direction: GZ_TO_ROS
+- ros_topic_name: "/camera/camera_info"
+  gz_topic_name: "/camera/camera_info"
+  ros_type_name: "sensor_msgs/msg/CameraInfo"
+  gz_type_name: "ignition.msgs.CameraInfo"
+  direction: GZ_TO_ROS
+
+# IMU, 100 Hz (frame_id = imu_link). Gazebo supplies orientation, so this is
+# REP-145 "imu/data" (with orientation), not "imu/data_raw".
+- ros_topic_name: "/imu/data"
+  gz_topic_name: "/imu/data"
+  ros_type_name: "sensor_msgs/msg/Imu"
+  gz_type_name: "ignition.msgs.IMU"
+  direction: GZ_TO_ROS
+
+# GPS, 10 Hz (frame_id = gps_link). Needs the NavSat system and <spherical_coordinates>
+# in the world file (already in worlds/ackermann_arena.sdf).
+- ros_topic_name: "/gps/fix"
+  gz_topic_name: "/gps/fix"
+  ros_type_name: "sensor_msgs/msg/NavSatFix"
+  gz_type_name: "ignition.msgs.NavSat"
+  direction: GZ_TO_ROS
+
+# ---------------------------------------------------------------------------------------
+# Odometry and TF. The Gazebo odometry publisher gives ground truth odom -> base_link
+# (REP-105). Nothing else may publish odom -> base_link.
+- ros_topic_name: "/odom"
+  gz_topic_name: "/model/vehicle_blue/odometry"
+  ros_type_name: "nav_msgs/msg/Odometry"
+  gz_type_name: "ignition.msgs.Odometry"
+  direction: GZ_TO_ROS
+
+- ros_topic_name: "/tf"
+  gz_topic_name: "/model/vehicle_blue/tf"
+  ros_type_name: "tf2_msgs/msg/TFMessage"
+  gz_type_name: "ignition.msgs.Pose_V"
+  direction: GZ_TO_ROS
+
+# Joint states (wheel spin + 4 steering angles). robot_state_publisher turns them into the
+# TFs of the wheels and steering links.
+- ros_topic_name: "/joint_states"
+  gz_topic_name: "/vehicle_blue/joint_states"
+  ros_type_name: "sensor_msgs/msg/JointState"
+  gz_type_name: "ignition.msgs.Model"
+  direction: GZ_TO_ROS
+
+# ---------------------------------------------------------------------------------------
+# Actuators, written by ackermann_bot_control (std_msgs/Float64 -> gz Double)
+#   steering angle [rad], + = left        wheel speed [rad/s], + = forward
+- ros_topic_name: "/vehicle_blue/steering/front_left/cmd_pos"
+  gz_topic_name: "/vehicle_blue/steering/front_left/cmd_pos"
+  ros_type_name: "std_msgs/msg/Float64"
+  gz_type_name: "ignition.msgs.Double"
+  direction: ROS_TO_GZ
+- ros_topic_name: "/vehicle_blue/steering/front_right/cmd_pos"
+  gz_topic_name: "/vehicle_blue/steering/front_right/cmd_pos"
+  ros_type_name: "std_msgs/msg/Float64"
+  gz_type_name: "ignition.msgs.Double"
+  direction: ROS_TO_GZ
+- ros_topic_name: "/vehicle_blue/steering/rear_left/cmd_pos"
+  gz_topic_name: "/vehicle_blue/steering/rear_left/cmd_pos"
+  ros_type_name: "std_msgs/msg/Float64"
+  gz_type_name: "ignition.msgs.Double"
+  direction: ROS_TO_GZ
+- ros_topic_name: "/vehicle_blue/steering/rear_right/cmd_pos"
+  gz_topic_name: "/vehicle_blue/steering/rear_right/cmd_pos"
+  ros_type_name: "std_msgs/msg/Float64"
+  gz_type_name: "ignition.msgs.Double"
+  direction: ROS_TO_GZ
+- ros_topic_name: "/vehicle_blue/wheel/front_left/cmd_vel"
+  gz_topic_name: "/vehicle_blue/wheel/front_left/cmd_vel"
+  ros_type_name: "std_msgs/msg/Float64"
+  gz_type_name: "ignition.msgs.Double"
+  direction: ROS_TO_GZ
+- ros_topic_name: "/vehicle_blue/wheel/front_right/cmd_vel"
+  gz_topic_name: "/vehicle_blue/wheel/front_right/cmd_vel"
+  ros_type_name: "std_msgs/msg/Float64"
+  gz_type_name: "ignition.msgs.Double"
+  direction: ROS_TO_GZ
+- ros_topic_name: "/vehicle_blue/wheel/rear_left/cmd_vel"
+  gz_topic_name: "/vehicle_blue/wheel/rear_left/cmd_vel"
+  ros_type_name: "std_msgs/msg/Float64"
+  gz_type_name: "ignition.msgs.Double"
+  direction: ROS_TO_GZ
+- ros_topic_name: "/vehicle_blue/wheel/rear_right/cmd_vel"
+  gz_topic_name: "/vehicle_blue/wheel/rear_right/cmd_vel"
+  ros_type_name: "std_msgs/msg/Float64"
+  gz_type_name: "ignition.msgs.Double"
+  direction: ROS_TO_GZ

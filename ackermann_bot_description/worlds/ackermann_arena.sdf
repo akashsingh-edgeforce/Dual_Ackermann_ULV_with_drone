@@ -1,0 +1,139 @@
+<?xml version="1.0" ?>
+<!--
+  Walled 20 m x 20 m arena with a few obstacles, for mapping / localization / navigation.
+  The vehicle is NOT in this file: sim.launch.py spawns models/ackermann_bot into whatever world
+  is launched. For this arena use:  x:=0 y:=0 z:=0.145
+-->
+<sdf version="1.8">
+  <world name="ackermann_arena">
+
+    <physics name="1ms" type="ignored">
+      <max_step_size>0.001</max_step_size>
+      <real_time_factor>1.0</real_time_factor>
+    </physics>
+
+    <plugin filename="ignition-gazebo-physics-system" name="gz::sim::systems::Physics"/>
+    <plugin filename="ignition-gazebo-user-commands-system" name="gz::sim::systems::UserCommands"/>
+    <plugin filename="ignition-gazebo-scene-broadcaster-system" name="gz::sim::systems::SceneBroadcaster"/>
+    <!-- camera + lidar. If ogre2 fails on your GPU/VM, try ogre -->
+    <plugin filename="ignition-gazebo-sensors-system" name="gz::sim::systems::Sensors">
+      <render_engine>ogre2</render_engine>
+    </plugin>
+    <plugin filename="ignition-gazebo-imu-system" name="gz::sim::systems::Imu"/>
+    <plugin filename="ignition-gazebo-navsat-system" name="gz::sim::systems::NavSat"/>
+
+    <!-- Needed by the GPS sensor: where the world origin is on Earth (arbitrary, edit freely).
+         x east / y north / z up (ENU) matches REP-103. -->
+    <spherical_coordinates>
+      <surface_model>EARTH_WGS84</surface_model>
+      <world_frame_orientation>ENU</world_frame_orientation>
+      <latitude_deg>12.9716</latitude_deg>
+      <longitude_deg>77.5946</longitude_deg>
+      <elevation>900</elevation>
+      <heading_deg>0</heading_deg>
+    </spherical_coordinates>
+
+    <light type="directional" name="sun">
+      <cast_shadows>true</cast_shadows>
+      <pose>0 0 10 0 0 0</pose>
+      <diffuse>1 1 1 1</diffuse>
+      <specular>0.5 0.5 0.5 1</specular>
+      <direction>-0.5 0.1 -0.9</direction>
+    </light>
+
+    <model name="ground_plane">
+      <static>true</static>
+      <link name="link">
+        <collision name="collision">
+          <geometry><plane><normal>0 0 1</normal><size>100 100</size></plane></geometry>
+          <surface><friction><ode><mu>50</mu></ode></friction></surface>
+        </collision>
+        <visual name="visual">
+          <geometry><plane><normal>0 0 1</normal><size>100 100</size></plane></geometry>
+          <material>
+            <ambient>0.8 0.8 0.8 1</ambient><diffuse>0.8 0.8 0.8 1</diffuse><specular>0.8 0.8 0.8 1</specular>
+          </material>
+        </visual>
+      </link>
+    </model>
+
+    <!-- Outer walls (20 x 20 m, 1 m high, 0.2 m thick) -->
+    <model name="wall_north">
+      <static>true</static>
+      <pose>0 10 0.5 0 0 0</pose>
+      <link name="link">
+        <collision name="c"><geometry><box><size>20.2 0.2 1</size></box></geometry></collision>
+        <visual name="v"><geometry><box><size>20.2 0.2 1</size></box></geometry>
+          <material><ambient>0.6 0.4 0.3 1</ambient><diffuse>0.6 0.4 0.3 1</diffuse></material></visual>
+      </link>
+    </model>
+    <model name="wall_south">
+      <static>true</static>
+      <pose>0 -10 0.5 0 0 0</pose>
+      <link name="link">
+        <collision name="c"><geometry><box><size>20.2 0.2 1</size></box></geometry></collision>
+        <visual name="v"><geometry><box><size>20.2 0.2 1</size></box></geometry>
+          <material><ambient>0.6 0.4 0.3 1</ambient><diffuse>0.6 0.4 0.3 1</diffuse></material></visual>
+      </link>
+    </model>
+    <model name="wall_east">
+      <static>true</static>
+      <pose>10 0 0.5 0 0 0</pose>
+      <link name="link">
+        <collision name="c"><geometry><box><size>0.2 20.2 1</size></box></geometry></collision>
+        <visual name="v"><geometry><box><size>0.2 20.2 1</size></box></geometry>
+          <material><ambient>0.6 0.4 0.3 1</ambient><diffuse>0.6 0.4 0.3 1</diffuse></material></visual>
+      </link>
+    </model>
+    <model name="wall_west">
+      <static>true</static>
+      <pose>-10 0 0.5 0 0 0</pose>
+      <link name="link">
+        <collision name="c"><geometry><box><size>0.2 20.2 1</size></box></geometry></collision>
+        <visual name="v"><geometry><box><size>0.2 20.2 1</size></box></geometry>
+          <material><ambient>0.6 0.4 0.3 1</ambient><diffuse>0.6 0.4 0.3 1</diffuse></material></visual>
+      </link>
+    </model>
+
+    <!-- Obstacles (asymmetric on purpose so scan matching / AMCL can localize) -->
+    <model name="box_a">
+      <static>true</static>
+      <pose>4 3 0.5 0 0 0.4</pose>
+      <link name="link">
+        <collision name="c"><geometry><box><size>2 1 1</size></box></geometry></collision>
+        <visual name="v"><geometry><box><size>2 1 1</size></box></geometry>
+          <material><ambient>0.3 0.6 0.3 1</ambient><diffuse>0.3 0.6 0.3 1</diffuse></material></visual>
+      </link>
+    </model>
+    <model name="box_b">
+      <static>true</static>
+      <pose>-5 -4 0.5 0 0 0</pose>
+      <link name="link">
+        <collision name="c"><geometry><box><size>1.5 3 1</size></box></geometry></collision>
+        <visual name="v"><geometry><box><size>1.5 3 1</size></box></geometry>
+          <material><ambient>0.3 0.3 0.7 1</ambient><diffuse>0.3 0.3 0.7 1</diffuse></material></visual>
+      </link>
+    </model>
+    <model name="pillar_a">
+      <static>true</static>
+      <pose>-3 5 0.5 0 0 0</pose>
+      <link name="link">
+        <collision name="c"><geometry><cylinder><radius>0.5</radius><length>1</length></cylinder></geometry></collision>
+        <visual name="v"><geometry><cylinder><radius>0.5</radius><length>1</length></cylinder></geometry>
+          <material><ambient>0.7 0.3 0.3 1</ambient><diffuse>0.7 0.3 0.3 1</diffuse></material></visual>
+      </link>
+    </model>
+    <model name="pillar_b">
+      <static>true</static>
+      <pose>6 -6 0.5 0 0 0</pose>
+      <link name="link">
+        <collision name="c"><geometry><cylinder><radius>0.7</radius><length>1</length></cylinder></geometry></collision>
+        <visual name="v"><geometry><cylinder><radius>0.7</radius><length>1</length></cylinder></geometry>
+          <material><ambient>0.7 0.7 0.2 1</ambient><diffuse>0.7 0.7 0.2 1</diffuse></material></visual>
+      </link>
+    </model>
+
+    <!-- The vehicle is spawned by launch/sim.launch.py (x, y, z, yaw arguments) -->
+
+  </world>
+</sdf>

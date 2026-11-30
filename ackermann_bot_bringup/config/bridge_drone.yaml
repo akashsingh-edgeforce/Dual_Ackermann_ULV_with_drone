@@ -1,0 +1,78 @@
+# Gazebo (Fortress) <-> ROS 2 bridge for the sjtu_drone (Fortress port).
+# Loaded when the launch is started with robot:=drone.
+# Model name: sjtu_drone. Command: /drone/cmd_vel (holonomic Twist).
+#
+#   ros2 run ros_gz_bridge parameter_bridge --ros-args -p config_file:=<this file>
+#
+# Drive it (second terminal), horizontal + yaw:
+#   ros2 run teleop_twist_keyboard teleop_twist_keyboard --ros-args -r /cmd_vel:=/drone/cmd_vel
+#   (altitude = linear.z; teleop_twist_keyboard does not map z, so publish /drone/cmd_vel
+#    directly or use a small custom teleop for climb/descend.)
+
+# Simulation clock (all ROS nodes run with use_sim_time:=true)
+- ros_topic_name: "/clock"
+  gz_topic_name: "/clock"
+  ros_type_name: "rosgraph_msgs/msg/Clock"
+  gz_type_name: "ignition.msgs.Clock"
+  direction: GZ_TO_ROS
+
+# ---------------------------------------------------------------------------------------
+# Command: Twist -> model velocity (VelocityControl). + = forward / left / up, yaw + = CCW.
+- ros_topic_name: "/drone/cmd_vel"
+  gz_topic_name: "/model/sjtu_drone/cmd_vel"
+  ros_type_name: "geometry_msgs/msg/Twist"
+  gz_type_name: "ignition.msgs.Twist"
+  direction: ROS_TO_GZ
+
+# Ground-truth odometry odom -> base_footprint (REP-105) and its TF.
+- ros_topic_name: "/drone/odom"
+  gz_topic_name: "/drone/odometry"
+  ros_type_name: "nav_msgs/msg/Odometry"
+  gz_type_name: "ignition.msgs.Odometry"
+  direction: GZ_TO_ROS
+- ros_topic_name: "/tf"
+  gz_topic_name: "/drone/tf"
+  ros_type_name: "tf2_msgs/msg/TFMessage"
+  gz_type_name: "ignition.msgs.Pose_V"
+  direction: GZ_TO_ROS
+
+# ---------------------------------------------------------------------------------------
+# ToF range finders (single-beam) -> LaserScan, one per side.
+- ros_topic_name: "/drone/tof/front"
+  gz_topic_name: "/drone/tof/front"
+  ros_type_name: "sensor_msgs/msg/LaserScan"
+  gz_type_name: "ignition.msgs.LaserScan"
+  direction: GZ_TO_ROS
+- ros_topic_name: "/drone/tof/back"
+  gz_topic_name: "/drone/tof/back"
+  ros_type_name: "sensor_msgs/msg/LaserScan"
+  gz_type_name: "ignition.msgs.LaserScan"
+  direction: GZ_TO_ROS
+- ros_topic_name: "/drone/tof/left"
+  gz_topic_name: "/drone/tof/left"
+  ros_type_name: "sensor_msgs/msg/LaserScan"
+  gz_type_name: "ignition.msgs.LaserScan"
+  direction: GZ_TO_ROS
+- ros_topic_name: "/drone/tof/right"
+  gz_topic_name: "/drone/tof/right"
+  ros_type_name: "sensor_msgs/msg/LaserScan"
+  gz_type_name: "ignition.msgs.LaserScan"
+  direction: GZ_TO_ROS
+- ros_topic_name: "/drone/tof/down"
+  gz_topic_name: "/drone/tof/down"
+  ros_type_name: "sensor_msgs/msg/LaserScan"
+  gz_type_name: "ignition.msgs.LaserScan"
+  direction: GZ_TO_ROS
+
+# ---------------------------------------------------------------------------------------
+# Down-facing RGB camera next to the down ToF.
+- ros_topic_name: "/drone/down_camera/image_raw"
+  gz_topic_name: "/drone/down_camera/image_raw"
+  ros_type_name: "sensor_msgs/msg/Image"
+  gz_type_name: "ignition.msgs.Image"
+  direction: GZ_TO_ROS
+- ros_topic_name: "/drone/down_camera/camera_info"
+  gz_topic_name: "/drone/down_camera/camera_info"
+  ros_type_name: "sensor_msgs/msg/CameraInfo"
+  gz_type_name: "ignition.msgs.CameraInfo"
+  direction: GZ_TO_ROS

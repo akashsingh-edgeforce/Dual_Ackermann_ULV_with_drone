@@ -1,0 +1,42 @@
+# Run the ackermann_bot + sjtu_drone sim in a container, with GUI (Gazebo + RViz) and GPU.
+#
+#   cd docker && ./run.sh            # xhost + build + open a shell in the container
+#   # then, inside the container:
+#   ros2 launch ackermann_bot_bringup sim.launch.py            # car
+#   ros2 launch ackermann_bot_bringup sim.launch.py robot:=drone
+#
+# Requires on the HOST: docker, docker compose, and (for the GPU path) nvidia-container-toolkit.
+services:
+  sim:
+    build:
+      context: ..                 # workspace root (parent of docker/)
+      dockerfile: docker/Dockerfile
+    image: ackermann_sim:humble
+    container_name: ackermann_sim
+
+    network_mode: host            # ROS 2 DDS discovery + Gazebo transport on the host net
+    ipc: host                     # shared-memory DDS / Gazebo rendering
+
+    # ---- GPU (hybrid laptop: NVIDIA RTX via PRIME offload) ----
+    # Needs nvidia-container-toolkit on the host. If you have no NVIDIA runtime, delete the
+    # `runtime` line and the four NVIDIA/__NV/__GLX env vars, and add LIBGL_ALWAYS_SOFTWARE=1
+    # for CPU (software) rendering.
+    runtime: nvidia
+    environment:
+      DISPLAY: ${DISPLAY}
+      QT_X11_NO_MITSHM: "1"
+      NVIDIA_VISIBLE_DEVICES: all
+      NVIDIA_DRIVER_CAPABILITIES: all
+      __NV_PRIME_RENDER_OFFLOAD: "1"
+      __GLX_VENDOR_LIBRARY_NAME: nvidia
+      # LIBGL_ALWAYS_SOFTWARE: "1"   # <- uncomment for no-GPU fallback
+
+    volumes:
+      - /tmp/.X11-unix:/tmp/.X11-unix:rw        # X11 socket for the GUI
+      # Live code editing: mount your src over the image's, then `colcon build` in-container.
+      # Comment this out to run purely the version baked into the image.
+      - ../src:/root/ackermann_ws/src:rw
+
+    stdin_open: true
+    tty: true
+    command: bash

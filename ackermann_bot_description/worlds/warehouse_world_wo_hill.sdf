@@ -1,0 +1,1013 @@
+<?xml version="1.0" ?>
+<sdf version="1.8">
+  <world name="warehouse_yard">
+    <physics name="1ms" type="ignored"><max_step_size>0.004</max_step_size>
+      <real_time_factor>1.0</real_time_factor></physics>
+
+    <plugin filename="ignition-gazebo-physics-system" name="ignition::gazebo::systems::Physics"></plugin>
+    <plugin filename="ignition-gazebo-user-commands-system" name="ignition::gazebo::systems::UserCommands"></plugin>
+    <plugin filename="ignition-gazebo-scene-broadcaster-system" name="ignition::gazebo::systems::SceneBroadcaster"></plugin>
+    <plugin filename="ignition-gazebo-sensors-system" name="ignition::gazebo::systems::Sensors"><render_engine>ogre2</render_engine></plugin>
+    <plugin filename="ignition-gazebo-contact-system" name="ignition::gazebo::systems::Contact"></plugin>
+    <plugin filename="ignition-gazebo-imu-system" name="ignition::gazebo::systems::Imu"></plugin>
+    <scene><ambient>0.55 0.55 0.58 1</ambient><background>0.70 0.78 0.88 1</background>
+      <grid>false</grid><sky></sky></scene>
+    <spherical_coordinates><surface_model>EARTH_WGS84</surface_model>
+      <world_frame_orientation>ENU</world_frame_orientation><latitude_deg>47.3977</latitude_deg>
+      <longitude_deg>8.5456</longitude_deg><elevation>0</elevation><heading_deg>0</heading_deg>
+    </spherical_coordinates>
+
+  <light type="directional" name="sun"><cast_shadows>true</cast_shadows>
+    <pose>0 0 80 0 0 0</pose><diffuse>0.95 0.93 0.88 1</diffuse>
+    <specular>0.25 0.25 0.25 1</specular><direction>-0.45 0.35 -0.82</direction>
+    <attenuation><range>2000</range><constant>0.9</constant><linear>0.01</linear>
+      <quadratic>0.001</quadratic></attenuation></light>
+
+  <model name="warehouse_walls_with_robot_entrance_WA1">
+      <pose>55.00000 60.00000 0.00000 0.00000 0.00000 -0.74195</pose><static>true</static>
+      <link name="walls">
+
+        
+        <collision name="north_wall_collision">
+          <pose>0 10.388 4.50993 0 0 0</pose>
+          <geometry><box><size>13.98 0.1388 9.01986</size></box></geometry>
+        </collision>
+        <visual name="north_wall_visual">
+          <pose>0 10.388 4.50993 0 0 0</pose>
+          <geometry><box><size>13.98 0.1388 9.01986</size></box></geometry>
+          <material><ambient>0.78 0.78 0.76 1</ambient><diffuse>0.82 0.82 0.80 1</diffuse></material>
+        </visual>
+
+        
+        <collision name="west_wall_collision">
+          <pose>-6.920 0 4.50993 0 0 0</pose>
+          <geometry><box><size>0.1388 20.90 9.01986</size></box></geometry>
+        </collision>
+        <visual name="west_wall_visual">
+          <pose>-6.920 0 4.50993 0 0 0</pose>
+          <geometry><box><size>0.1388 20.90 9.01986</size></box></geometry>
+          <material><ambient>0.78 0.78 0.76 1</ambient><diffuse>0.82 0.82 0.80 1</diffuse></material>
+        </visual>
+
+        
+        <collision name="east_wall_collision">
+          <pose>6.920 0 4.50993 0 0 0</pose>
+          <geometry><box><size>0.1388 20.90 9.01986</size></box></geometry>
+        </collision>
+        <visual name="east_wall_visual">
+          <pose>6.920 0 4.50993 0 0 0</pose>
+          <geometry><box><size>0.1388 20.90 9.01986</size></box></geometry>
+          <material><ambient>0.78 0.78 0.76 1</ambient><diffuse>0.82 0.82 0.80 1</diffuse></material>
+        </visual>
+
+        
+        <collision name="south_wall_left_collision">
+          <pose>-4.495 -10.388 4.50993 0 0 0</pose>
+          <geometry><box><size>4.99 0.1388 9.01986</size></box></geometry>
+        </collision>
+        <visual name="south_wall_left_visual">
+          <pose>-4.495 -10.388 4.50993 0 0 0</pose>
+          <geometry><box><size>4.99 0.1388 9.01986</size></box></geometry>
+          <material><ambient>0.78 0.78 0.76 1</ambient><diffuse>0.82 0.82 0.80 1</diffuse></material>
+        </visual>
+
+        <collision name="south_wall_right_collision">
+          <pose>4.495 -10.388 4.50993 0 0 0</pose>
+          <geometry><box><size>6.99 0.1388 9.01986</size></box></geometry>
+        </collision>
+        <visual name="south_wall_right_visual">
+          <pose>4.495 -10.388 4.50993 0 0 0</pose>
+          <geometry><box><size>6.99 0.1388 9.01986</size></box></geometry>
+          <material><ambient>0.78 0.78 0.76 1</ambient><diffuse>0.82 0.82 0.80 1</diffuse></material>
+        </visual>
+
+        
+        <collision name="entrance_lintel_collision">
+          <pose>-0.5 -10.388 7.50993 0 0 0</pose>
+          <geometry><box><size>3.0 0.1388 3.01986</size></box></geometry>
+        </collision>
+        <visual name="entrance_lintel_visual">
+          <pose>-0.5 -10.388 7.50993 0 0 0</pose>
+          <geometry><box><size>3.0 0.1388 3.01986</size></box></geometry>
+          <material><ambient>0.78 0.78 0.76 1</ambient><diffuse>0.82 0.82 0.80 1</diffuse></material>
+        </visual>
+      </link>
+    </model>
+  <model name="aws_robomaker_warehouse_ShelfF_01_001_WA1">
+      <include><uri>https://fuel.gazebosim.org/1.0/OpenRobotics/models/aws_robomaker_warehouse_ShelfF_01</uri></include>
+      <pose>50.08166 63.21073 0.00000 0.00000 0.00000 -0.74195</pose>
+    </model>
+  <model name="aws_robomaker_warehouse_ShelfE_01_001_WA1">
+      <include><uri>https://fuel.gazebosim.org/1.0/OpenRobotics/models/aws_robomaker_warehouse_ShelfE_01</uri></include>
+      <pose>58.87942 57.22990 0.00000 0.00000 0.00000 -0.74195</pose>
+    </model>
+  <model name="aws_robomaker_warehouse_ShelfE_01_002_WA1">
+      <include><uri>https://fuel.gazebosim.org/1.0/OpenRobotics/models/aws_robomaker_warehouse_ShelfE_01</uri></include>
+      <pose>55.22613 53.24449 0.00000 0.00000 0.00000 -0.74195</pose>
+    </model>
+  <model name="aws_robomaker_warehouse_ShelfE_01_003_WA1">
+      <include><uri>https://fuel.gazebosim.org/1.0/OpenRobotics/models/aws_robomaker_warehouse_ShelfE_01</uri></include>
+      <pose>52.63267 50.41525 0.00000 0.00000 0.00000 -0.74195</pose>
+    </model>
+  <model name="aws_robomaker_warehouse_ShelfD_01_001_WA1">
+      <include><uri>https://fuel.gazebosim.org/1.0/OpenRobotics/models/aws_robomaker_warehouse_ShelfD_01</uri></include>
+      <pose>57.64819 55.88673 0.00000 0.00000 0.00000 -0.74195</pose>
+    </model>
+  <model name="aws_robomaker_warehouse_ShelfD_01_002_WA1">
+      <include><uri>https://fuel.gazebosim.org/1.0/OpenRobotics/models/aws_robomaker_warehouse_ShelfD_01</uri></include>
+      <pose>56.43467 54.56289 0.00000 0.00000 0.00000 -0.74195</pose>
+    </model>
+  <model name="aws_robomaker_warehouse_ShelfD_01_003_WA1">
+      <include><uri>https://fuel.gazebosim.org/1.0/OpenRobotics/models/aws_robomaker_warehouse_ShelfD_01</uri></include>
+      <pose>53.92638 51.82658 0.00000 0.00000 0.00000 -0.74195</pose>
+    </model>
+  <model name="aws_robomaker_warehouse_GroundB_01_001_WA1">
+      <include><uri>https://fuel.gazebosim.org/1.0/OpenRobotics/models/aws_robomaker_warehouse_GroundB_01</uri></include>
+      <pose>55.00000 60.00000 -0.09009 0.00000 0.00000 -0.74195</pose>
+    </model>
+  <model name="aws_robomaker_warehouse_Lamp_01_005_WA1">
+      <include><uri>https://fuel.gazebosim.org/1.0/OpenRobotics/models/aws_robomaker_warehouse_Lamp_01</uri></include>
+      <pose>55.00000 60.00000 -4.00000 0.00000 0.00000 -0.74195</pose>
+    </model>
+  <model name="aws_robomaker_warehouse_Bucket_01_020_WA1">
+      <include><uri>https://fuel.gazebosim.org/1.0/OpenRobotics/models/aws_robomaker_warehouse_Bucket_01</uri></include>
+      <pose>61.82790 66.80716 0.00000 0.00000 0.00000 -2.30511</pose>
+    </model>
+  <model name="aws_robomaker_warehouse_Bucket_01_021_WA1">
+      <include><uri>https://fuel.gazebosim.org/1.0/OpenRobotics/models/aws_robomaker_warehouse_Bucket_01</uri></include>
+      <pose>49.34158 56.53849 0.00000 0.00000 0.00000 -2.30511</pose>
+    </model>
+  <model name="aws_robomaker_warehouse_Bucket_01_022_WA1">
+      <include><uri>https://fuel.gazebosim.org/1.0/OpenRobotics/models/aws_robomaker_warehouse_Bucket_01</uri></include>
+      <pose>61.12399 66.03926 0.00000 0.00000 0.00000 -2.30511</pose>
+    </model>
+  <model name="aws_robomaker_warehouse_ClutteringA_01_016_WA1">
+      <include><uri>https://fuel.gazebosim.org/1.0/OpenRobotics/models/aws_robomaker_warehouse_ClutteringA_01</uri></include>
+      <pose>65.03039 62.49481 -0.01748 0.00000 0.00000 -0.74195</pose>
+    </model>
+  <model name="aws_robomaker_warehouse_ClutteringA_01_017_WA1">
+      <include><uri>https://fuel.gazebosim.org/1.0/OpenRobotics/models/aws_robomaker_warehouse_ClutteringA_01</uri></include>
+      <pose>63.33531 64.04864 -0.01748 0.00000 0.00000 -0.74195</pose>
+    </model>
+  <model name="aws_robomaker_warehouse_ClutteringA_01_018_WA1">
+      <include><uri>https://fuel.gazebosim.org/1.0/OpenRobotics/models/aws_robomaker_warehouse_ClutteringA_01</uri></include>
+      <pose>57.42962 64.85744 -0.01748 0.00000 0.00000 -2.32513</pose>
+    </model>
+  <model name="aws_robomaker_warehouse_ClutteringC_01_027_WA1">
+      <include><uri>https://fuel.gazebosim.org/1.0/OpenRobotics/models/aws_robomaker_warehouse_ClutteringC_01</uri></include>
+      <pose>60.03393 60.57098 -0.01206 0.00000 0.00000 0.82192</pose>
+    </model>
+  <model name="aws_robomaker_warehouse_ClutteringC_01_028_WA1">
+      <include><uri>https://fuel.gazebosim.org/1.0/OpenRobotics/models/aws_robomaker_warehouse_ClutteringC_01</uri></include>
+      <pose>61.66398 59.06866 -0.01566 0.00000 0.00000 -2.32514</pose>
+    </model>
+  <model name="aws_robomaker_warehouse_ClutteringC_01_029_WA1">
+      <include><uri>https://fuel.gazebosim.org/1.0/OpenRobotics/models/aws_robomaker_warehouse_ClutteringC_01</uri></include>
+      <pose>63.11604 60.88577 0.00000 0.00000 0.00000 2.40805</pose>
+    </model>
+  <model name="aws_robomaker_warehouse_ClutteringC_01_030_WA1">
+      <include><uri>https://fuel.gazebosim.org/1.0/OpenRobotics/models/aws_robomaker_warehouse_ClutteringC_01</uri></include>
+      <pose>61.53246 62.33738 0.00000 0.00000 0.00000 2.40805</pose>
+    </model>
+  <model name="aws_robomaker_warehouse_ClutteringC_01_031_WA1">
+      <include><uri>https://fuel.gazebosim.org/1.0/OpenRobotics/models/aws_robomaker_warehouse_ClutteringC_01</uri></include>
+      <pose>55.39547 62.76030 -0.01566 0.00000 0.00000 -3.87514</pose>
+    </model>
+  <model name="aws_robomaker_warehouse_ClutteringC_01_032_WA1">
+      <include><uri>https://fuel.gazebosim.org/1.0/OpenRobotics/models/aws_robomaker_warehouse_ClutteringC_01</uri></include>
+      <pose>60.45751 67.75852 -0.01566 0.00000 0.00000 0.82192</pose>
+    </model>
+  <model name="aws_robomaker_warehouse_ClutteringD_01_005_WA1">
+      <include><uri>https://fuel.gazebosim.org/1.0/OpenRobotics/models/aws_robomaker_warehouse_ClutteringD_01</uri></include>
+      <pose>48.51635 55.34608 -0.31956 0.00000 0.00000 -0.74195</pose>
+    </model>
+  <model name="aws_robomaker_warehouse_TrashCanC_01_002_WA1">
+      <include><uri>https://fuel.gazebosim.org/1.0/OpenRobotics/models/aws_robomaker_warehouse_TrashCanC_01</uri></include>
+      <pose>59.03962 66.76351 0.00000 0.00000 0.00000 -0.74195</pose>
+    </model>
+  <model name="warehouse_ceiling_WA1">
+      <pose>55.00000 60.00000 0.00000 0.00000 0.00000 -0.74195</pose><static>true</static>
+      <link name="ceiling">
+        <collision name="ceiling_collision">
+          <pose>0 0 9.12 0 0 0</pose>
+          <geometry><box><size>13.98 20.90 0.20</size></box></geometry>
+        </collision>
+        <visual name="ceiling_visual">
+          <pose>0 0 9.12 0 0 0</pose>
+          <geometry><box><size>13.98 20.90 0.20</size></box></geometry>
+          <material>
+            <ambient>0.72 0.73 0.70 1</ambient>
+            <diffuse>0.78 0.79 0.76 1</diffuse>
+          </material>
+        </visual>
+      </link>
+    </model>
+  <model name="green_aisle_cross_markings_WA1">
+      <pose>52.67379 59.09907 0.00500 0.00000 0.00000 -0.74195</pose>
+      <static>true</static>
+      <link name="markings">
+        <visual name="cross_marking_1">
+          <pose>0.15 2.7 0.03 0 0 0</pose>
+          <geometry><box><size>4.6 0.10 0.005</size></box></geometry>
+          <material>
+            <ambient>0.00 0.80 0.20 1</ambient>
+            <diffuse>0.00 1.00 0.15 1</diffuse>
+            <emissive>0.00 0.45 0.08 1</emissive>
+          </material>
+        </visual>
+        <visual name="cross_marking_2">
+          <pose>0.15 1.8 0.03 0 0 0</pose>
+          <geometry><box><size>4.6 0.10 0.005</size></box></geometry>
+          <material>
+            <ambient>0.00 0.80 0.20 1</ambient>
+            <diffuse>0.00 1.00 0.15 1</diffuse>
+            <emissive>0.00 0.45 0.08 1</emissive>
+          </material>
+        </visual>
+      </link>
+    </model>
+  <light name="Warehouse_CeilingLight_003_WA1" type="point">
+      <pose>55.00000 60.00000 8.50000 0.00000 0.00000 -0.74195</pose>
+      <diffuse>0.5 0.5 0.5 1</diffuse>
+      <specular>0.2 0.2 0.2 1</specular>
+      <attenuation><range>80</range><constant>0.3</constant><linear>0.01</linear><quadratic>0.001</quadratic></attenuation>
+      <cast_shadows>true</cast_shadows>
+      <direction>0.1 0.1 -1</direction>
+    </light>
+  <model name="warehouse_walls_with_robot_entrance_WA2">
+      <pose>-68.00000 44.00000 0.50000 0.00000 0.00000 0.99649</pose><static>true</static>
+      <link name="walls">
+
+        
+        <collision name="north_wall_collision">
+          <pose>0 10.388 4.50993 0 0 0</pose>
+          <geometry><box><size>13.98 0.1388 9.01986</size></box></geometry>
+        </collision>
+        <visual name="north_wall_visual">
+          <pose>0 10.388 4.50993 0 0 0</pose>
+          <geometry><box><size>13.98 0.1388 9.01986</size></box></geometry>
+          <material><ambient>0.78 0.78 0.76 1</ambient><diffuse>0.82 0.82 0.80 1</diffuse></material>
+        </visual>
+
+        
+        <collision name="west_wall_collision">
+          <pose>-6.920 0 4.50993 0 0 0</pose>
+          <geometry><box><size>0.1388 20.90 9.01986</size></box></geometry>
+        </collision>
+        <visual name="west_wall_visual">
+          <pose>-6.920 0 4.50993 0 0 0</pose>
+          <geometry><box><size>0.1388 20.90 9.01986</size></box></geometry>
+          <material><ambient>0.78 0.78 0.76 1</ambient><diffuse>0.82 0.82 0.80 1</diffuse></material>
+        </visual>
+
+        
+        <collision name="east_wall_collision">
+          <pose>6.920 0 4.50993 0 0 0</pose>
+          <geometry><box><size>0.1388 20.90 9.01986</size></box></geometry>
+        </collision>
+        <visual name="east_wall_visual">
+          <pose>6.920 0 4.50993 0 0 0</pose>
+          <geometry><box><size>0.1388 20.90 9.01986</size></box></geometry>
+          <material><ambient>0.78 0.78 0.76 1</ambient><diffuse>0.82 0.82 0.80 1</diffuse></material>
+        </visual>
+
+        
+        <collision name="south_wall_left_collision">
+          <pose>-4.495 -10.388 4.50993 0 0 0</pose>
+          <geometry><box><size>4.99 0.1388 9.01986</size></box></geometry>
+        </collision>
+        <visual name="south_wall_left_visual">
+          <pose>-4.495 -10.388 4.50993 0 0 0</pose>
+          <geometry><box><size>4.99 0.1388 9.01986</size></box></geometry>
+          <material><ambient>0.78 0.78 0.76 1</ambient><diffuse>0.82 0.82 0.80 1</diffuse></material>
+        </visual>
+
+        <collision name="south_wall_right_collision">
+          <pose>4.495 -10.388 4.50993 0 0 0</pose>
+          <geometry><box><size>6.99 0.1388 9.01986</size></box></geometry>
+        </collision>
+        <visual name="south_wall_right_visual">
+          <pose>4.495 -10.388 4.50993 0 0 0</pose>
+          <geometry><box><size>6.99 0.1388 9.01986</size></box></geometry>
+          <material><ambient>0.78 0.78 0.76 1</ambient><diffuse>0.82 0.82 0.80 1</diffuse></material>
+        </visual>
+
+        
+        <collision name="entrance_lintel_collision">
+          <pose>-0.5 -10.388 7.50993 0 0 0</pose>
+          <geometry><box><size>3.0 0.1388 3.01986</size></box></geometry>
+        </collision>
+        <visual name="entrance_lintel_visual">
+          <pose>-0.5 -10.388 7.50993 0 0 0</pose>
+          <geometry><box><size>3.0 0.1388 3.01986</size></box></geometry>
+          <material><ambient>0.78 0.78 0.76 1</ambient><diffuse>0.82 0.82 0.80 1</diffuse></material>
+        </visual>
+      </link>
+    </model>
+  <model name="aws_robomaker_warehouse_ShelfF_01_001_WA2">
+      <include><uri>https://fuel.gazebosim.org/1.0/OpenRobotics/models/aws_robomaker_warehouse_ShelfF_01</uri></include>
+      <pose>-70.34506 38.61488 0.50000 0.00000 0.00000 0.99649</pose>
+    </model>
+  <model name="aws_robomaker_warehouse_ShelfE_01_001_WA2">
+      <include><uri>https://fuel.gazebosim.org/1.0/OpenRobotics/models/aws_robomaker_warehouse_ShelfE_01</uri></include>
+      <pose>-65.91605 48.28725 0.50000 0.00000 0.00000 0.99649</pose>
+    </model>
+  <model name="aws_robomaker_warehouse_ShelfE_01_002_WA2">
+      <include><uri>https://fuel.gazebosim.org/1.0/OpenRobotics/models/aws_robomaker_warehouse_ShelfE_01</uri></include>
+      <pose>-61.37693 45.35018 0.50000 0.00000 0.00000 0.99649</pose>
+    </model>
+  <model name="aws_robomaker_warehouse_ShelfE_01_003_WA2">
+      <include><uri>https://fuel.gazebosim.org/1.0/OpenRobotics/models/aws_robomaker_warehouse_ShelfE_01</uri></include>
+      <pose>-58.15461 43.26515 0.50000 0.00000 0.00000 0.99649</pose>
+    </model>
+  <model name="aws_robomaker_warehouse_ShelfD_01_001_WA2">
+      <include><uri>https://fuel.gazebosim.org/1.0/OpenRobotics/models/aws_robomaker_warehouse_ShelfD_01</uri></include>
+      <pose>-64.38627 47.29740 0.50000 0.00000 0.00000 0.99649</pose>
+    </model>
+  <model name="aws_robomaker_warehouse_ShelfD_01_002_WA2">
+      <include><uri>https://fuel.gazebosim.org/1.0/OpenRobotics/models/aws_robomaker_warehouse_ShelfD_01</uri></include>
+      <pose>-62.87850 46.32178 0.50000 0.00000 0.00000 0.99649</pose>
+    </model>
+  <model name="aws_robomaker_warehouse_ShelfD_01_003_WA2">
+      <include><uri>https://fuel.gazebosim.org/1.0/OpenRobotics/models/aws_robomaker_warehouse_ShelfD_01</uri></include>
+      <pose>-59.76202 44.30524 0.50000 0.00000 0.00000 0.99649</pose>
+    </model>
+  <model name="aws_robomaker_warehouse_GroundB_01_001_WA2">
+      <include><uri>https://fuel.gazebosim.org/1.0/OpenRobotics/models/aws_robomaker_warehouse_GroundB_01</uri></include>
+      <pose>-68.00000 44.00000 0.40991 0.00000 0.00000 0.99649</pose>
+    </model>
+  <model name="aws_robomaker_warehouse_Lamp_01_005_WA2">
+      <include><uri>https://fuel.gazebosim.org/1.0/OpenRobotics/models/aws_robomaker_warehouse_Lamp_01</uri></include>
+      <pose>-68.00000 44.00000 -3.50000 0.00000 0.00000 0.99649</pose>
+    </model>
+  <model name="aws_robomaker_warehouse_Bucket_01_020_WA2">
+      <include><uri>https://fuel.gazebosim.org/1.0/OpenRobotics/models/aws_robomaker_warehouse_Bucket_01</uri></include>
+      <pose>-75.85102 49.59635 0.50000 0.00000 0.00000 -0.56667</pose>
+    </model>
+  <model name="aws_robomaker_warehouse_Bucket_01_021_WA2">
+      <include><uri>https://fuel.gazebosim.org/1.0/OpenRobotics/models/aws_robomaker_warehouse_Bucket_01</uri></include>
+      <pose>-63.64286 38.99849 0.50000 0.00000 0.00000 -0.56667</pose>
+    </model>
+  <model name="aws_robomaker_warehouse_Bucket_01_022_WA2">
+      <include><uri>https://fuel.gazebosim.org/1.0/OpenRobotics/models/aws_robomaker_warehouse_Bucket_01</uri></include>
+      <pose>-74.97644 49.03044 0.50000 0.00000 0.00000 -0.56667</pose>
+    </model>
+  <model name="aws_robomaker_warehouse_ClutteringA_01_016_WA2">
+      <include><uri>https://fuel.gazebosim.org/1.0/OpenRobotics/models/aws_robomaker_warehouse_ClutteringA_01</uri></include>
+      <pose>-72.13349 53.47349 0.48252 0.00000 0.00000 0.99649</pose>
+    </model>
+  <model name="aws_robomaker_warehouse_ClutteringA_01_017_WA2">
+      <include><uri>https://fuel.gazebosim.org/1.0/OpenRobotics/models/aws_robomaker_warehouse_ClutteringA_01</uri></include>
+      <pose>-73.38270 51.54290 0.48252 0.00000 0.00000 0.99649</pose>
+    </model>
+  <model name="aws_robomaker_warehouse_ClutteringA_01_018_WA2">
+      <include><uri>https://fuel.gazebosim.org/1.0/OpenRobotics/models/aws_robomaker_warehouse_ClutteringA_01</uri></include>
+      <pose>-73.19474 45.58505 0.48252 0.00000 0.00000 -0.58669</pose>
+    </model>
+  <model name="aws_robomaker_warehouse_ClutteringC_01_027_WA2">
+      <include><uri>https://fuel.gazebosim.org/1.0/OpenRobotics/models/aws_robomaker_warehouse_ClutteringC_01</uri></include>
+      <pose>-69.40293 48.86809 0.48794 0.00000 0.00000 2.56036</pose>
+    </model>
+  <model name="aws_robomaker_warehouse_ClutteringC_01_028_WA2">
+      <include><uri>https://fuel.gazebosim.org/1.0/OpenRobotics/models/aws_robomaker_warehouse_ClutteringC_01</uri></include>
+      <pose>-68.19366 50.72596 0.48434 0.00000 0.00000 -0.58670</pose>
+    </model>
+  <model name="aws_robomaker_warehouse_ClutteringC_01_029_WA2">
+      <include><uri>https://fuel.gazebosim.org/1.0/OpenRobotics/models/aws_robomaker_warehouse_ClutteringC_01</uri></include>
+      <pose>-70.22758 51.85446 0.50000 0.00000 0.00000 4.14649</pose>
+    </model>
+  <model name="aws_robomaker_warehouse_ClutteringC_01_030_WA2">
+      <include><uri>https://fuel.gazebosim.org/1.0/OpenRobotics/models/aws_robomaker_warehouse_ClutteringC_01</uri></include>
+      <pose>-71.39461 50.05087 0.50000 0.00000 0.00000 4.14649</pose>
+    </model>
+  <model name="aws_robomaker_warehouse_ClutteringC_01_031_WA2">
+      <include><uri>https://fuel.gazebosim.org/1.0/OpenRobotics/models/aws_robomaker_warehouse_ClutteringC_01</uri></include>
+      <pose>-70.78759 43.92935 0.48434 0.00000 0.00000 -2.13670</pose>
+    </model>
+  <model name="aws_robomaker_warehouse_ClutteringC_01_032_WA2">
+      <include><uri>https://fuel.gazebosim.org/1.0/OpenRobotics/models/aws_robomaker_warehouse_ClutteringC_01</uri></include>
+      <pose>-76.56039 48.08643 0.48434 0.00000 0.00000 2.56036</pose>
+    </model>
+  <model name="aws_robomaker_warehouse_ClutteringD_01_005_WA2">
+      <include><uri>https://fuel.gazebosim.org/1.0/OpenRobotics/models/aws_robomaker_warehouse_ClutteringD_01</uri></include>
+      <pose>-62.32948 38.38379 0.18044 0.00000 0.00000 0.99649</pose>
+    </model>
+  <model name="aws_robomaker_warehouse_TrashCanC_01_002_WA2">
+      <include><uri>https://fuel.gazebosim.org/1.0/OpenRobotics/models/aws_robomaker_warehouse_TrashCanC_01</uri></include>
+      <pose>-75.34273 46.85445 0.50000 0.00000 0.00000 0.99649</pose>
+    </model>
+  <model name="warehouse_ceiling_WA2">
+      <pose>-68.00000 44.00000 0.50000 0.00000 0.00000 0.99649</pose><static>true</static>
+      <link name="ceiling">
+        <collision name="ceiling_collision">
+          <pose>0 0 9.12 0 0 0</pose>
+          <geometry><box><size>13.98 20.90 0.20</size></box></geometry>
+        </collision>
+        <visual name="ceiling_visual">
+          <pose>0 0 9.12 0 0 0</pose>
+          <geometry><box><size>13.98 20.90 0.20</size></box></geometry>
+          <material>
+            <ambient>0.72 0.73 0.70 1</ambient>
+            <diffuse>0.78 0.79 0.76 1</diffuse>
+          </material>
+        </visual>
+      </link>
+    </model>
+  <model name="green_aisle_cross_markings_WA2">
+      <pose>-66.72356 41.85673 0.50500 0.00000 0.00000 0.99649</pose>
+      <static>true</static>
+      <link name="markings">
+        <visual name="cross_marking_1">
+          <pose>0.15 2.7 0.03 0 0 0</pose>
+          <geometry><box><size>4.6 0.10 0.005</size></box></geometry>
+          <material>
+            <ambient>0.00 0.80 0.20 1</ambient>
+            <diffuse>0.00 1.00 0.15 1</diffuse>
+            <emissive>0.00 0.45 0.08 1</emissive>
+          </material>
+        </visual>
+        <visual name="cross_marking_2">
+          <pose>0.15 1.8 0.03 0 0 0</pose>
+          <geometry><box><size>4.6 0.10 0.005</size></box></geometry>
+          <material>
+            <ambient>0.00 0.80 0.20 1</ambient>
+            <diffuse>0.00 1.00 0.15 1</diffuse>
+            <emissive>0.00 0.45 0.08 1</emissive>
+          </material>
+        </visual>
+      </link>
+    </model>
+  <light name="Warehouse_CeilingLight_003_WA2" type="point">
+      <pose>-68.00000 44.00000 9.00000 0.00000 0.00000 0.99649</pose>
+      <diffuse>0.5 0.5 0.5 1</diffuse>
+      <specular>0.2 0.2 0.2 1</specular>
+      <attenuation><range>80</range><constant>0.3</constant><linear>0.01</linear><quadratic>0.001</quadratic></attenuation>
+      <cast_shadows>true</cast_shadows>
+      <direction>0.1 0.1 -1</direction>
+    </light>
+  <model name="WA2_pad"><static>true</static>
+    <pose>-68.0000 44.0000 0.2500 0 0 0.99649</pose>
+    <link name="body">
+      <visual name="v0"><pose>0 0 0 0 0 0</pose><geometry><box><size>24.0000 30.9000 0.5000</size></box></geometry><material><ambient>0.6 0.6 0.62 1</ambient><diffuse>0.6 0.6 0.62 1</diffuse><specular>0.1 0.1 0.1 1</specular></material></visual>
+      <collision name="c0"><pose>0 0 0 0 0 0</pose><geometry><box><size>24.0000 30.9000 0.5000</size></box></geometry></collision>
+    </link>
+  </model>
+  <model name="WA2_ramp"><static>true</static>
+    <pose>-53.3627 34.2206 -0.0467 0 0 0</pose>
+    <link name="body">
+      <visual name="v0"><pose>0 0 0 0 0.13963 -0.57430</pose><geometry><box><size>4.3926 3.0000 0.5000</size></box></geometry><material><ambient>0.52 0.52 0.54 1</ambient><diffuse>0.52 0.52 0.54 1</diffuse><specular>0.1 0.1 0.1 1</specular></material></visual>
+      <collision name="c0"><pose>0 0 0 0 0.13963 -0.57430</pose><geometry><box><size>4.3926 3.0000 0.5000</size></box></geometry></collision>
+    </link>
+  </model>
+  <model name="warehouse_walls_with_robot_entrance_WA3">
+      <pose>-64.00000 -48.00000 1.00000 0.00000 0.00000 2.21430</pose><static>true</static>
+      <link name="walls">
+
+        
+        <collision name="north_wall_collision">
+          <pose>0 10.388 4.50993 0 0 0</pose>
+          <geometry><box><size>13.98 0.1388 9.01986</size></box></geometry>
+        </collision>
+        <visual name="north_wall_visual">
+          <pose>0 10.388 4.50993 0 0 0</pose>
+          <geometry><box><size>13.98 0.1388 9.01986</size></box></geometry>
+          <material><ambient>0.78 0.78 0.76 1</ambient><diffuse>0.82 0.82 0.80 1</diffuse></material>
+        </visual>
+
+        
+        <collision name="west_wall_collision">
+          <pose>-6.920 0 4.50993 0 0 0</pose>
+          <geometry><box><size>0.1388 20.90 9.01986</size></box></geometry>
+        </collision>
+        <visual name="west_wall_visual">
+          <pose>-6.920 0 4.50993 0 0 0</pose>
+          <geometry><box><size>0.1388 20.90 9.01986</size></box></geometry>
+          <material><ambient>0.78 0.78 0.76 1</ambient><diffuse>0.82 0.82 0.80 1</diffuse></material>
+        </visual>
+
+        
+        <collision name="east_wall_collision">
+          <pose>6.920 0 4.50993 0 0 0</pose>
+          <geometry><box><size>0.1388 20.90 9.01986</size></box></geometry>
+        </collision>
+        <visual name="east_wall_visual">
+          <pose>6.920 0 4.50993 0 0 0</pose>
+          <geometry><box><size>0.1388 20.90 9.01986</size></box></geometry>
+          <material><ambient>0.78 0.78 0.76 1</ambient><diffuse>0.82 0.82 0.80 1</diffuse></material>
+        </visual>
+
+        
+        <collision name="south_wall_left_collision">
+          <pose>-4.495 -10.388 4.50993 0 0 0</pose>
+          <geometry><box><size>4.99 0.1388 9.01986</size></box></geometry>
+        </collision>
+        <visual name="south_wall_left_visual">
+          <pose>-4.495 -10.388 4.50993 0 0 0</pose>
+          <geometry><box><size>4.99 0.1388 9.01986</size></box></geometry>
+          <material><ambient>0.78 0.78 0.76 1</ambient><diffuse>0.82 0.82 0.80 1</diffuse></material>
+        </visual>
+
+        <collision name="south_wall_right_collision">
+          <pose>4.495 -10.388 4.50993 0 0 0</pose>
+          <geometry><box><size>6.99 0.1388 9.01986</size></box></geometry>
+        </collision>
+        <visual name="south_wall_right_visual">
+          <pose>4.495 -10.388 4.50993 0 0 0</pose>
+          <geometry><box><size>6.99 0.1388 9.01986</size></box></geometry>
+          <material><ambient>0.78 0.78 0.76 1</ambient><diffuse>0.82 0.82 0.80 1</diffuse></material>
+        </visual>
+
+        
+        <collision name="entrance_lintel_collision">
+          <pose>-0.5 -10.388 7.50993 0 0 0</pose>
+          <geometry><box><size>3.0 0.1388 3.01986</size></box></geometry>
+        </collision>
+        <visual name="entrance_lintel_visual">
+          <pose>-0.5 -10.388 7.50993 0 0 0</pose>
+          <geometry><box><size>3.0 0.1388 3.01986</size></box></geometry>
+          <material><ambient>0.78 0.78 0.76 1</ambient><diffuse>0.82 0.82 0.80 1</diffuse></material>
+        </visual>
+      </link>
+    </model>
+  <model name="aws_robomaker_warehouse_ShelfF_01_001_WA3">
+      <include><uri>https://fuel.gazebosim.org/1.0/OpenRobotics/models/aws_robomaker_warehouse_ShelfF_01</uri></include>
+      <pose>-59.75761 -52.06213 1.00000 0.00000 0.00000 2.21430</pose>
+    </model>
+  <model name="aws_robomaker_warehouse_ShelfE_01_001_WA3">
+      <include><uri>https://fuel.gazebosim.org/1.0/OpenRobotics/models/aws_robomaker_warehouse_ShelfE_01</uri></include>
+      <pose>-67.30248 -44.56241 1.00000 0.00000 0.00000 2.21430</pose>
+    </model>
+  <model name="aws_robomaker_warehouse_ShelfE_01_002_WA3">
+      <include><uri>https://fuel.gazebosim.org/1.0/OpenRobotics/models/aws_robomaker_warehouse_ShelfE_01</uri></include>
+      <pose>-62.97730 -41.31852 1.00000 0.00000 0.00000 2.21430</pose>
+    </model>
+  <model name="aws_robomaker_warehouse_ShelfE_01_003_WA3">
+      <include><uri>https://fuel.gazebosim.org/1.0/OpenRobotics/models/aws_robomaker_warehouse_ShelfE_01</uri></include>
+      <pose>-59.90686 -39.01569 1.00000 0.00000 0.00000 2.21430</pose>
+    </model>
+  <model name="aws_robomaker_warehouse_ShelfD_01_001_WA3">
+      <include><uri>https://fuel.gazebosim.org/1.0/OpenRobotics/models/aws_robomaker_warehouse_ShelfD_01</uri></include>
+      <pose>-65.84480 -43.46915 1.00000 0.00000 0.00000 2.21430</pose>
+    </model>
+  <model name="aws_robomaker_warehouse_ShelfD_01_002_WA3">
+      <include><uri>https://fuel.gazebosim.org/1.0/OpenRobotics/models/aws_robomaker_warehouse_ShelfD_01</uri></include>
+      <pose>-64.40810 -42.39162 1.00000 0.00000 0.00000 2.21430</pose>
+    </model>
+  <model name="aws_robomaker_warehouse_ShelfD_01_003_WA3">
+      <include><uri>https://fuel.gazebosim.org/1.0/OpenRobotics/models/aws_robomaker_warehouse_ShelfD_01</uri></include>
+      <pose>-61.43850 -40.16443 1.00000 0.00000 0.00000 2.21430</pose>
+    </model>
+  <model name="aws_robomaker_warehouse_GroundB_01_001_WA3">
+      <include><uri>https://fuel.gazebosim.org/1.0/OpenRobotics/models/aws_robomaker_warehouse_GroundB_01</uri></include>
+      <pose>-64.00000 -48.00000 0.90991 0.00000 0.00000 2.21430</pose>
+    </model>
+  <model name="aws_robomaker_warehouse_Lamp_01_005_WA3">
+      <include><uri>https://fuel.gazebosim.org/1.0/OpenRobotics/models/aws_robomaker_warehouse_Lamp_01</uri></include>
+      <pose>-64.00000 -48.00000 -3.00000 0.00000 0.00000 2.21430</pose>
+    </model>
+  <model name="aws_robomaker_warehouse_Bucket_01_020_WA3">
+      <include><uri>https://fuel.gazebosim.org/1.0/OpenRobotics/models/aws_robomaker_warehouse_Bucket_01</uri></include>
+      <pose>-71.96543 -53.43226 1.00000 0.00000 0.00000 0.65114</pose>
+    </model>
+  <model name="aws_robomaker_warehouse_Bucket_01_021_WA3">
+      <include><uri>https://fuel.gazebosim.org/1.0/OpenRobotics/models/aws_robomaker_warehouse_Bucket_01</uri></include>
+      <pose>-57.80058 -45.64056 1.00000 0.00000 0.00000 0.65114</pose>
+    </model>
+  <model name="aws_robomaker_warehouse_Bucket_01_022_WA3">
+      <include><uri>https://fuel.gazebosim.org/1.0/OpenRobotics/models/aws_robomaker_warehouse_Bucket_01</uri></include>
+      <pose>-71.13207 -52.80724 1.00000 0.00000 0.00000 0.65114</pose>
+    </model>
+  <model name="aws_robomaker_warehouse_ClutteringA_01_016_WA3">
+      <include><uri>https://fuel.gazebosim.org/1.0/OpenRobotics/models/aws_robomaker_warehouse_ClutteringA_01</uri></include>
+      <pose>-74.31836 -48.60360 0.98252 0.00000 0.00000 2.21430</pose>
+    </model>
+  <model name="aws_robomaker_warehouse_ClutteringA_01_017_WA3">
+      <include><uri>https://fuel.gazebosim.org/1.0/OpenRobotics/models/aws_robomaker_warehouse_ClutteringA_01</uri></include>
+      <pose>-72.93866 -50.44320 0.98252 0.00000 0.00000 2.21430</pose>
+    </model>
+  <model name="aws_robomaker_warehouse_ClutteringA_01_018_WA3">
+      <include><uri>https://fuel.gazebosim.org/1.0/OpenRobotics/models/aws_robomaker_warehouse_ClutteringA_01</uri></include>
+      <pose>-67.28318 -52.32649 0.98252 0.00000 0.00000 0.63111</pose>
+    </model>
+  <model name="aws_robomaker_warehouse_ClutteringC_01_027_WA3">
+      <include><uri>https://fuel.gazebosim.org/1.0/OpenRobotics/models/aws_robomaker_warehouse_ClutteringC_01</uri></include>
+      <pose>-69.05293 -47.63350 0.98794 0.00000 0.00000 3.77817</pose>
+    </model>
+  <model name="aws_robomaker_warehouse_ClutteringC_01_028_WA3">
+      <include><uri>https://fuel.gazebosim.org/1.0/OpenRobotics/models/aws_robomaker_warehouse_ClutteringC_01</uri></include>
+      <pose>-70.37821 -45.85652 0.98434 0.00000 0.00000 0.63111</pose>
+    </model>
+  <model name="aws_robomaker_warehouse_ClutteringC_01_029_WA3">
+      <include><uri>https://fuel.gazebosim.org/1.0/OpenRobotics/models/aws_robomaker_warehouse_ClutteringC_01</uri></include>
+      <pose>-72.14027 -47.37490 1.00000 0.00000 0.00000 5.36430</pose>
+    </model>
+  <model name="aws_robomaker_warehouse_ClutteringC_01_030_WA3">
+      <include><uri>https://fuel.gazebosim.org/1.0/OpenRobotics/models/aws_robomaker_warehouse_ClutteringC_01</uri></include>
+      <pose>-70.85132 -49.09349 1.00000 0.00000 0.00000 5.36430</pose>
+    </model>
+  <model name="aws_robomaker_warehouse_ClutteringC_01_031_WA3">
+      <include><uri>https://fuel.gazebosim.org/1.0/OpenRobotics/models/aws_robomaker_warehouse_ClutteringC_01</uri></include>
+      <pose>-64.89739 -50.64014 0.98434 0.00000 0.00000 -0.91889</pose>
+    </model>
+  <model name="aws_robomaker_warehouse_ClutteringC_01_032_WA3">
+      <include><uri>https://fuel.gazebosim.org/1.0/OpenRobotics/models/aws_robomaker_warehouse_ClutteringC_01</uri></include>
+      <pose>-70.79384 -54.61988 0.98434 0.00000 0.00000 3.77817</pose>
+    </model>
+  <model name="aws_robomaker_warehouse_ClutteringD_01_005_WA3">
+      <include><uri>https://fuel.gazebosim.org/1.0/OpenRobotics/models/aws_robomaker_warehouse_ClutteringD_01</uri></include>
+      <pose>-56.76974 -44.62066 0.68044 0.00000 0.00000 2.21430</pose>
+    </model>
+  <model name="aws_robomaker_warehouse_TrashCanC_01_002_WA3">
+      <include><uri>https://fuel.gazebosim.org/1.0/OpenRobotics/models/aws_robomaker_warehouse_TrashCanC_01</uri></include>
+      <pose>-69.21687 -53.90320 1.00000 0.00000 0.00000 2.21430</pose>
+    </model>
+  <model name="warehouse_ceiling_WA3">
+      <pose>-64.00000 -48.00000 1.00000 0.00000 0.00000 2.21430</pose><static>true</static>
+      <link name="ceiling">
+        <collision name="ceiling_collision">
+          <pose>0 0 9.12 0 0 0</pose>
+          <geometry><box><size>13.98 20.90 0.20</size></box></geometry>
+        </collision>
+        <visual name="ceiling_visual">
+          <pose>0 0 9.12 0 0 0</pose>
+          <geometry><box><size>13.98 20.90 0.20</size></box></geometry>
+          <material>
+            <ambient>0.72 0.73 0.70 1</ambient>
+            <diffuse>0.78 0.79 0.76 1</diffuse>
+          </material>
+        </visual>
+      </link>
+    </model>
+  <model name="green_aisle_cross_markings_WA3">
+      <pose>-61.54760 -47.54320 1.00500 0.00000 0.00000 2.21430</pose>
+      <static>true</static>
+      <link name="markings">
+        <visual name="cross_marking_1">
+          <pose>0.15 2.7 0.03 0 0 0</pose>
+          <geometry><box><size>4.6 0.10 0.005</size></box></geometry>
+          <material>
+            <ambient>0.00 0.80 0.20 1</ambient>
+            <diffuse>0.00 1.00 0.15 1</diffuse>
+            <emissive>0.00 0.45 0.08 1</emissive>
+          </material>
+        </visual>
+        <visual name="cross_marking_2">
+          <pose>0.15 1.8 0.03 0 0 0</pose>
+          <geometry><box><size>4.6 0.10 0.005</size></box></geometry>
+          <material>
+            <ambient>0.00 0.80 0.20 1</ambient>
+            <diffuse>0.00 1.00 0.15 1</diffuse>
+            <emissive>0.00 0.45 0.08 1</emissive>
+          </material>
+        </visual>
+      </link>
+    </model>
+  <light name="Warehouse_CeilingLight_003_WA3" type="point">
+      <pose>-64.00000 -48.00000 9.50000 0.00000 0.00000 2.21430</pose>
+      <diffuse>0.5 0.5 0.5 1</diffuse>
+      <specular>0.2 0.2 0.2 1</specular>
+      <attenuation><range>80</range><constant>0.3</constant><linear>0.01</linear><quadratic>0.001</quadratic></attenuation>
+      <cast_shadows>true</cast_shadows>
+      <direction>0.1 0.1 -1</direction>
+    </light>
+  <model name="WA3_pad"><static>true</static>
+    <pose>-64.0000 -48.0000 0.5000 0 0 2.21430</pose>
+    <link name="body">
+      <visual name="v0"><pose>0 0 0 0 0 0</pose><geometry><box><size>24.0000 30.9000 1.0000</size></box></geometry><material><ambient>0.6 0.6 0.62 1</ambient><diffuse>0.6 0.6 0.62 1</diffuse><specular>0.1 0.1 0.1 1</specular></material></visual>
+      <collision name="c0"><pose>0 0 0 0 0 0</pose><geometry><box><size>24.0000 30.9000 1.0000</size></box></geometry></collision>
+    </link>
+  </model>
+  <model name="WA3_ramp"><static>true</static>
+    <pose>-48.085 -36.9954 -0.0502 0 0 0</pose>
+    <link name="body">
+      <visual name="v0"><pose>0 0 0 0 0.13963 0.64350</pose><geometry><box><size>7.9853 3.0000 1.0000</size></box></geometry><material><ambient>0.52 0.52 0.54 1</ambient><diffuse>0.52 0.52 0.54 1</diffuse><specular>0.1 0.1 0.1 1</specular></material></visual>
+      <collision name="c0"><pose>0 0 0 0 0.13963 0.64350</pose><geometry><box><size>7.9853 3.0000 1.0000</size></box></geometry></collision>
+    </link>
+  </model>
+  <model name="warehouse_walls_with_robot_entrance_WA4">
+      <pose>60.00000 -52.00000 1.30000 0.00000 0.00000 -2.28489</pose><static>true</static>
+      <link name="walls">
+
+        
+        <collision name="north_wall_collision">
+          <pose>0 10.388 4.50993 0 0 0</pose>
+          <geometry><box><size>13.98 0.1388 9.01986</size></box></geometry>
+        </collision>
+        <visual name="north_wall_visual">
+          <pose>0 10.388 4.50993 0 0 0</pose>
+          <geometry><box><size>13.98 0.1388 9.01986</size></box></geometry>
+          <material><ambient>0.78 0.78 0.76 1</ambient><diffuse>0.82 0.82 0.80 1</diffuse></material>
+        </visual>
+
+        
+        <collision name="west_wall_collision">
+          <pose>-6.920 0 4.50993 0 0 0</pose>
+          <geometry><box><size>0.1388 20.90 9.01986</size></box></geometry>
+        </collision>
+        <visual name="west_wall_visual">
+          <pose>-6.920 0 4.50993 0 0 0</pose>
+          <geometry><box><size>0.1388 20.90 9.01986</size></box></geometry>
+          <material><ambient>0.78 0.78 0.76 1</ambient><diffuse>0.82 0.82 0.80 1</diffuse></material>
+        </visual>
+
+        
+        <collision name="east_wall_collision">
+          <pose>6.920 0 4.50993 0 0 0</pose>
+          <geometry><box><size>0.1388 20.90 9.01986</size></box></geometry>
+        </collision>
+        <visual name="east_wall_visual">
+          <pose>6.920 0 4.50993 0 0 0</pose>
+          <geometry><box><size>0.1388 20.90 9.01986</size></box></geometry>
+          <material><ambient>0.78 0.78 0.76 1</ambient><diffuse>0.82 0.82 0.80 1</diffuse></material>
+        </visual>
+
+        
+        <collision name="south_wall_left_collision">
+          <pose>-4.495 -10.388 4.50993 0 0 0</pose>
+          <geometry><box><size>4.99 0.1388 9.01986</size></box></geometry>
+        </collision>
+        <visual name="south_wall_left_visual">
+          <pose>-4.495 -10.388 4.50993 0 0 0</pose>
+          <geometry><box><size>4.99 0.1388 9.01986</size></box></geometry>
+          <material><ambient>0.78 0.78 0.76 1</ambient><diffuse>0.82 0.82 0.80 1</diffuse></material>
+        </visual>
+
+        <collision name="south_wall_right_collision">
+          <pose>4.495 -10.388 4.50993 0 0 0</pose>
+          <geometry><box><size>6.99 0.1388 9.01986</size></box></geometry>
+        </collision>
+        <visual name="south_wall_right_visual">
+          <pose>4.495 -10.388 4.50993 0 0 0</pose>
+          <geometry><box><size>6.99 0.1388 9.01986</size></box></geometry>
+          <material><ambient>0.78 0.78 0.76 1</ambient><diffuse>0.82 0.82 0.80 1</diffuse></material>
+        </visual>
+
+        
+        <collision name="entrance_lintel_collision">
+          <pose>-0.5 -10.388 7.50993 0 0 0</pose>
+          <geometry><box><size>3.0 0.1388 3.01986</size></box></geometry>
+        </collision>
+        <visual name="entrance_lintel_visual">
+          <pose>-0.5 -10.388 7.50993 0 0 0</pose>
+          <geometry><box><size>3.0 0.1388 3.01986</size></box></geometry>
+          <material><ambient>0.78 0.78 0.76 1</ambient><diffuse>0.82 0.82 0.80 1</diffuse></material>
+        </visual>
+      </link>
+    </model>
+  <model name="aws_robomaker_warehouse_ShelfF_01_001_WA4">
+      <include><uri>https://fuel.gazebosim.org/1.0/OpenRobotics/models/aws_robomaker_warehouse_ShelfF_01</uri></include>
+      <pose>63.07250 -46.99414 1.30000 0.00000 0.00000 -2.28489</pose>
+    </model>
+  <model name="aws_robomaker_warehouse_ShelfE_01_001_WA4">
+      <include><uri>https://fuel.gazebosim.org/1.0/OpenRobotics/models/aws_robomaker_warehouse_ShelfE_01</uri></include>
+      <pose>57.33903 -55.95507 1.30000 0.00000 0.00000 -2.28489</pose>
+    </model>
+  <model name="aws_robomaker_warehouse_ShelfE_01_002_WA4">
+      <include><uri>https://fuel.gazebosim.org/1.0/OpenRobotics/models/aws_robomaker_warehouse_ShelfE_01</uri></include>
+      <pose>53.25341 -52.41421 1.30000 0.00000 0.00000 -2.28489</pose>
+    </model>
+  <model name="aws_robomaker_warehouse_ShelfE_01_003_WA4">
+      <include><uri>https://fuel.gazebosim.org/1.0/OpenRobotics/models/aws_robomaker_warehouse_ShelfE_01</uri></include>
+      <pose>50.35304 -49.90055 1.30000 0.00000 0.00000 -2.28489</pose>
+    </model>
+  <model name="aws_robomaker_warehouse_ShelfD_01_001_WA4">
+      <include><uri>https://fuel.gazebosim.org/1.0/OpenRobotics/models/aws_robomaker_warehouse_ShelfD_01</uri></include>
+      <pose>55.96209 -54.76173 1.30000 0.00000 0.00000 -2.28489</pose>
+    </model>
+  <model name="aws_robomaker_warehouse_ShelfD_01_002_WA4">
+      <include><uri>https://fuel.gazebosim.org/1.0/OpenRobotics/models/aws_robomaker_warehouse_ShelfD_01</uri></include>
+      <pose>54.60496 -53.58555 1.30000 0.00000 0.00000 -2.28489</pose>
+    </model>
+  <model name="aws_robomaker_warehouse_ShelfD_01_003_WA4">
+      <include><uri>https://fuel.gazebosim.org/1.0/OpenRobotics/models/aws_robomaker_warehouse_ShelfD_01</uri></include>
+      <pose>51.79985 -51.15445 1.30000 0.00000 0.00000 -2.28489</pose>
+    </model>
+  <model name="aws_robomaker_warehouse_GroundB_01_001_WA4">
+      <include><uri>https://fuel.gazebosim.org/1.0/OpenRobotics/models/aws_robomaker_warehouse_GroundB_01</uri></include>
+      <pose>60.00000 -52.00000 1.20991 0.00000 0.00000 -2.28489</pose>
+    </model>
+  <model name="aws_robomaker_warehouse_Lamp_01_005_WA4">
+      <include><uri>https://fuel.gazebosim.org/1.0/OpenRobotics/models/aws_robomaker_warehouse_Lamp_01</uri></include>
+      <pose>60.00000 -52.00000 -2.70000 0.00000 0.00000 -2.28489</pose>
+    </model>
+  <model name="aws_robomaker_warehouse_Bucket_01_020_WA4">
+      <include><uri>https://fuel.gazebosim.org/1.0/OpenRobotics/models/aws_robomaker_warehouse_Bucket_01</uri></include>
+      <pose>66.99470 -58.63565 1.30000 0.00000 0.00000 -3.84805</pose>
+    </model>
+  <model name="aws_robomaker_warehouse_Bucket_01_021_WA4">
+      <include><uri>https://fuel.gazebosim.org/1.0/OpenRobotics/models/aws_robomaker_warehouse_Bucket_01</uri></include>
+      <pose>56.38223 -46.44019 1.30000 0.00000 0.00000 -3.84805</pose>
+    </model>
+  <model name="aws_robomaker_warehouse_Bucket_01_022_WA4">
+      <include><uri>https://fuel.gazebosim.org/1.0/OpenRobotics/models/aws_robomaker_warehouse_Bucket_01</uri></include>
+      <pose>66.20749 -57.95341 1.30000 0.00000 0.00000 -3.84805</pose>
+    </model>
+  <model name="aws_robomaker_warehouse_ClutteringA_01_016_WA4">
+      <include><uri>https://fuel.gazebosim.org/1.0/OpenRobotics/models/aws_robomaker_warehouse_ClutteringA_01</uri></include>
+      <pose>62.77322 -61.95701 1.28252 0.00000 0.00000 -2.28489</pose>
+    </model>
+  <model name="aws_robomaker_warehouse_ClutteringA_01_017_WA4">
+      <include><uri>https://fuel.gazebosim.org/1.0/OpenRobotics/models/aws_robomaker_warehouse_ClutteringA_01</uri></include>
+      <pose>64.27923 -60.21930 1.28252 0.00000 0.00000 -2.28489</pose>
+    </model>
+  <model name="aws_robomaker_warehouse_ClutteringA_01_018_WA4">
+      <include><uri>https://fuel.gazebosim.org/1.0/OpenRobotics/models/aws_robomaker_warehouse_ClutteringA_01</uri></include>
+      <pose>64.92323 -54.29338 1.28252 0.00000 0.00000 -3.86807</pose>
+    </model>
+  <model name="aws_robomaker_warehouse_ClutteringC_01_027_WA4">
+      <include><uri>https://fuel.gazebosim.org/1.0/OpenRobotics/models/aws_robomaker_warehouse_ClutteringC_01</uri></include>
+      <pose>60.71097 -57.01607 1.28794 0.00000 0.00000 -0.72102</pose>
+    </model>
+  <model name="aws_robomaker_warehouse_ClutteringC_01_028_WA4">
+      <include><uri>https://fuel.gazebosim.org/1.0/OpenRobotics/models/aws_robomaker_warehouse_ClutteringC_01</uri></include>
+      <pose>59.25463 -58.68734 1.28434 0.00000 0.00000 -3.86808</pose>
+    </model>
+  <model name="aws_robomaker_warehouse_ClutteringC_01_029_WA4">
+      <include><uri>https://fuel.gazebosim.org/1.0/OpenRobotics/models/aws_robomaker_warehouse_ClutteringC_01</uri></include>
+      <pose>61.11148 -60.08822 1.30000 0.00000 0.00000 0.86511</pose>
+    </model>
+  <model name="aws_robomaker_warehouse_ClutteringC_01_030_WA4">
+      <include><uri>https://fuel.gazebosim.org/1.0/OpenRobotics/models/aws_robomaker_warehouse_ClutteringC_01</uri></include>
+      <pose>62.51843 -58.46482 1.30000 0.00000 0.00000 0.86511</pose>
+    </model>
+  <model name="aws_robomaker_warehouse_ClutteringC_01_031_WA4">
+      <include><uri>https://fuel.gazebosim.org/1.0/OpenRobotics/models/aws_robomaker_warehouse_ClutteringC_01</uri></include>
+      <pose>62.77024 -52.31844 1.28434 0.00000 0.00000 -5.41808</pose>
+    </model>
+  <model name="aws_robomaker_warehouse_ClutteringC_01_032_WA4">
+      <include><uri>https://fuel.gazebosim.org/1.0/OpenRobotics/models/aws_robomaker_warehouse_ClutteringC_01</uri></include>
+      <pose>67.90752 -57.23929 1.28434 0.00000 0.00000 -0.72102</pose>
+    </model>
+  <model name="aws_robomaker_warehouse_ClutteringD_01_005_WA4">
+      <include><uri>https://fuel.gazebosim.org/1.0/OpenRobotics/models/aws_robomaker_warehouse_ClutteringD_01</uri></include>
+      <pose>55.16730 -45.64849 0.98044 0.00000 0.00000 -2.28489</pose>
+    </model>
+  <model name="aws_robomaker_warehouse_TrashCanC_01_002_WA4">
+      <include><uri>https://fuel.gazebosim.org/1.0/OpenRobotics/models/aws_robomaker_warehouse_TrashCanC_01</uri></include>
+      <pose>66.87340 -55.84967 1.30000 0.00000 0.00000 -2.28489</pose>
+    </model>
+  <model name="warehouse_ceiling_WA4">
+      <pose>60.00000 -52.00000 1.30000 0.00000 0.00000 -2.28489</pose><static>true</static>
+      <link name="ceiling">
+        <collision name="ceiling_collision">
+          <pose>0 0 9.12 0 0 0</pose>
+          <geometry><box><size>13.98 20.90 0.20</size></box></geometry>
+        </collision>
+        <visual name="ceiling_visual">
+          <pose>0 0 9.12 0 0 0</pose>
+          <geometry><box><size>13.98 20.90 0.20</size></box></geometry>
+          <material>
+            <ambient>0.72 0.73 0.70 1</ambient>
+            <diffuse>0.78 0.79 0.76 1</diffuse>
+          </material>
+        </visual>
+      </link>
+    </model>
+  <model name="green_aisle_cross_markings_WA4">
+      <pose>59.03463 -49.69978 1.30500 0.00000 0.00000 -2.28489</pose>
+      <static>true</static>
+      <link name="markings">
+        <visual name="cross_marking_1">
+          <pose>0.15 2.7 0.03 0 0 0</pose>
+          <geometry><box><size>4.6 0.10 0.005</size></box></geometry>
+          <material>
+            <ambient>0.00 0.80 0.20 1</ambient>
+            <diffuse>0.00 1.00 0.15 1</diffuse>
+            <emissive>0.00 0.45 0.08 1</emissive>
+          </material>
+        </visual>
+        <visual name="cross_marking_2">
+          <pose>0.15 1.8 0.03 0 0 0</pose>
+          <geometry><box><size>4.6 0.10 0.005</size></box></geometry>
+          <material>
+            <ambient>0.00 0.80 0.20 1</ambient>
+            <diffuse>0.00 1.00 0.15 1</diffuse>
+            <emissive>0.00 0.45 0.08 1</emissive>
+          </material>
+        </visual>
+      </link>
+    </model>
+  <light name="Warehouse_CeilingLight_003_WA4" type="point">
+      <pose>60.00000 -52.00000 9.80000 0.00000 0.00000 -2.28489</pose>
+      <diffuse>0.5 0.5 0.5 1</diffuse>
+      <specular>0.2 0.2 0.2 1</specular>
+      <attenuation><range>80</range><constant>0.3</constant><linear>0.01</linear><quadratic>0.001</quadratic></attenuation>
+      <cast_shadows>true</cast_shadows>
+      <direction>0.1 0.1 -1</direction>
+    </light>
+  <model name="WA4_pad"><static>true</static>
+    <pose>60.0000 -52.0000 0.6500 0 0 -2.28489</pose>
+    <link name="body">
+      <visual name="v0"><pose>0 0 0 0 0 0</pose><geometry><box><size>24.0000 30.9000 1.3000</size></box></geometry><material><ambient>0.6 0.6 0.62 1</ambient><diffuse>0.6 0.6 0.62 1</diffuse><specular>0.1 0.1 0.1 1</specular></material></visual>
+      <collision name="c0"><pose>0 0 0 0 0 0</pose><geometry><box><size>24.0000 30.9000 1.3000</size></box></geometry></collision>
+    </link>
+  </model>
+  <model name="WA4_ramp"><static>true</static>
+    <pose>44.7171 -38.4744 -0.04878 0 0 0</pose>
+    <link name="body">
+      <visual name="v0"><pose>0 0 0 0 0.13963 2.42750</pose><geometry><box><size>10.1409 3.0000 1.3000</size></box></geometry><material><ambient>0.52 0.52 0.54 1</ambient><diffuse>0.52 0.52 0.54 1</diffuse><specular>0.1 0.1 0.1 1</specular></material></visual>
+      <collision name="c0"><pose>0 0 0 0 0.13963 2.42750</pose><geometry><box><size>10.1409 3.0000 1.3000</size></box></geometry></collision>
+    </link>
+  </model>
+  <model name="ground_and_fence"><static>true</static>
+    <pose>0.0000 0.0000 0.0000 0 0 0</pose>
+    <link name="body">
+      <visual name="v0"><pose>0 0 -0.2 0 0 0</pose><geometry><box><size>230.0000 230.0000 0.4000</size></box></geometry><material><ambient>0.55 0.47 0.35 1</ambient><diffuse>0.55 0.47 0.35 1</diffuse><specular>0.1 0.1 0.1 1</specular></material></visual>
+      <collision name="c0"><pose>0 0 -0.2 0 0 0</pose><geometry><box><size>230.0000 230.0000 0.4000</size></box></geometry></collision>
+      <visual name="v1"><pose>0 100.0 0.65 0 0 0</pose><geometry><box><size>200.0000 0.2000 1.3000</size></box></geometry><material><ambient>0.45 0.47 0.5 1</ambient><diffuse>0.45 0.47 0.5 1</diffuse><specular>0.1 0.1 0.1 1</specular></material></visual>
+      <collision name="c1"><pose>0 100.0 0.65 0 0 0</pose><geometry><box><size>200.0000 0.2000 1.3000</size></box></geometry></collision>
+      <visual name="v2"><pose>0 -100.0 0.65 0 0 0</pose><geometry><box><size>200.0000 0.2000 1.3000</size></box></geometry><material><ambient>0.45 0.47 0.5 1</ambient><diffuse>0.45 0.47 0.5 1</diffuse><specular>0.1 0.1 0.1 1</specular></material></visual>
+      <collision name="c2"><pose>0 -100.0 0.65 0 0 0</pose><geometry><box><size>200.0000 0.2000 1.3000</size></box></geometry></collision>
+      <visual name="v3"><pose>100.0 0 0.65 0 0 0</pose><geometry><box><size>0.2000 200.0000 1.3000</size></box></geometry><material><ambient>0.45 0.47 0.5 1</ambient><diffuse>0.45 0.47 0.5 1</diffuse><specular>0.1 0.1 0.1 1</specular></material></visual>
+      <collision name="c3"><pose>100.0 0 0.65 0 0 0</pose><geometry><box><size>0.2000 200.0000 1.3000</size></box></geometry></collision>
+      <visual name="v4"><pose>-100.0 0 0.65 0 0 0</pose><geometry><box><size>0.2000 200.0000 1.3000</size></box></geometry><material><ambient>0.45 0.47 0.5 1</ambient><diffuse>0.45 0.47 0.5 1</diffuse><specular>0.1 0.1 0.1 1</specular></material></visual>
+      <collision name="c4"><pose>-100.0 0 0.65 0 0 0</pose><geometry><box><size>0.2000 200.0000 1.3000</size></box></geometry></collision>
+    </link>
+  </model>
+  <model name="road_entry"><static>true</static>
+    <pose>0.0000 -49.0000 0.0300 0 0 1.57080</pose>
+    <link name="body">
+      <visual name="v0"><pose>0 0 0 0 0 0</pose><geometry><box><size>101.0000 6.0000 0.0600</size></box></geometry><material><ambient>0.22 0.22 0.24 1</ambient><diffuse>0.22 0.22 0.24 1</diffuse><specular>0.1 0.1 0.1 1</specular></material></visual>
+    </link>
+  </model>
+  <model name="centerline_entry"><static>true</static>
+    <pose>0.0000 -49.0000 0.0300 0 0 1.57080</pose>
+    <link name="body">
+      <visual name="v0"><pose>0 0 0 0 0 0</pose><geometry><box><size>98.1500 0.3000 0.0600</size></box></geometry><material><ambient>0.92 0.82 0.1 1</ambient><diffuse>0.92 0.82 0.1 1</diffuse><specular>0.1 0.1 0.1 1</specular></material></visual>
+    </link>
+  </model>
+  <model name="road_spur_0"><static>true</static>
+    <pose>23.1303 25.6030 0.0300 0 0 0.83609</pose>
+    <link name="body">
+      <visual name="v0"><pose>0 0 0 0 0 0</pose><geometry><box><size>72.0079 6.0000 0.0600</size></box></geometry><material><ambient>0.22 0.22 0.24 1</ambient><diffuse>0.22 0.22 0.24 1</diffuse><specular>0.1 0.1 0.1 1</specular></material></visual>
+    </link>
+  </model>
+  <model name="road_spur_1"><static>true</static>
+    <pose>-26.1567 16.6271 0.0300 0 0 2.57535</pose>
+    <link name="body">
+      <visual name="v0"><pose>0 0 0 0 0 0</pose><geometry><box><size>64.9882 6.0000 0.0600</size></box></geometry><material><ambient>0.22 0.22 0.24 1</ambient><diffuse>0.22 0.22 0.24 1</diffuse><specular>0.1 0.1 0.1 1</specular></material></visual>
+    </link>
+  </model>
+  <model name="road_spur_2"><static>true</static>
+    <pose>-22.8239 -17.4304 0.0300 0 0 -2.48939</pose>
+    <link name="body">
+      <visual name="v0"><pose>0 0 0 0 0 0</pose><geometry><box><size>60.4368 6.0000 0.0600</size></box></geometry><material><ambient>0.22 0.22 0.24 1</ambient><diffuse>0.22 0.22 0.24 1</diffuse><specular>0.1 0.1 0.1 1</specular></material></visual>
+    </link>
+  </model>
+  <model name="road_spur_3"><static>true</static>
+    <pose>20.8310 -17.7227 0.0300 0 0 -0.70495</pose>
+    <link name="body">
+      <visual name="v0"><pose>0 0 0 0 0 0</pose><geometry><box><size>57.7000 6.0000 0.0600</size></box></geometry><material><ambient>0.22 0.22 0.24 1</ambient><diffuse>0.22 0.22 0.24 1</diffuse><specular>0.1 0.1 0.1 1</specular></material></visual>
+    </link>
+  </model>
+   <model name="weighbridge"><static>true</static>
+    <pose>21.907 24.188 0.0000 0 0 2.393</pose>
+    <link name="body">
+      <visual name="v0"><pose>0 0 0.225 0 0 0</pose><geometry><box><size>5.0000 8.0000 0.4500</size></box></geometry><material><ambient>0.17 0.27 0.49 1</ambient><diffuse>0.17 0.27 0.49 1</diffuse><specular>0.1 0.1 0.1 1</specular></material></visual>
+      <collision name="c0"><pose>0 0 0.225 0 0 0</pose><geometry><box><size>5.0000 8.0000 0.4500</size></box></geometry></collision>
+      <visual name="v1"><pose>0 -8.5000 0 0.04997 0 0</pose><geometry><box><size>5.0000 9.6000 0.4500</size></box></geometry><material><ambient>0.17 0.27 0.49 1</ambient><diffuse>0.17 0.27 0.49 1</diffuse><specular>0.1 0.1 0.1 1</specular></material></visual>
+      <collision name="c1"><pose>0 -8.5000 0 0.04997 0 0</pose><geometry><box><size>5.0000 9.6000 0.4500</size></box></geometry></collision>
+      <visual name="v2"><pose>0 8.5000 0 -0.04997 0 0</pose><geometry><box><size>5.0000 9.6000 0.4500</size></box></geometry><material><ambient>0.17 0.27 0.49 1</ambient><diffuse>0.17 0.27 0.49 1</diffuse><specular>0.1 0.1 0.1 1</specular></material></visual>
+      <collision name="c2"><pose>0 8.5000 0 -0.04997 0 0</pose><geometry><box><size>5.0000 9.6000 0.4500</size></box></geometry></collision>
+    </link>
+  </model>
+  <include><uri>https://fuel.gazebosim.org/1.0/OpenRobotics/models/Oak tree</uri><name>tree_0</name><pose>-7.00 -84.00 0 0 0 0.000</pose></include>
+  <include><uri>https://fuel.gazebosim.org/1.0/OpenRobotics/models/Pine Tree</uri><name>tree_1</name><pose>7.00 -84.00 0 0 0 0.700</pose></include>
+  <include><uri>https://fuel.gazebosim.org/1.0/OpenRobotics/models/Oak tree</uri><name>tree_2</name><pose>-7.00 -70.00 0 0 0 1.400</pose></include>
+  <include><uri>https://fuel.gazebosim.org/1.0/OpenRobotics/models/Pine Tree</uri><name>tree_3</name><pose>7.00 -70.00 0 0 0 2.100</pose></include>
+  <include><uri>https://fuel.gazebosim.org/1.0/OpenRobotics/models/Oak tree</uri><name>tree_4</name><pose>-7.00 -56.00 0 0 0 2.800</pose></include>
+  <include><uri>https://fuel.gazebosim.org/1.0/OpenRobotics/models/Pine Tree</uri><name>tree_5</name><pose>7.00 -56.00 0 0 0 3.500</pose></include>
+  <include><uri>https://fuel.gazebosim.org/1.0/OpenRobotics/models/Oak tree</uri><name>tree_6</name><pose>-7.00 -42.00 0 0 0 4.200</pose></include>
+  <include><uri>https://fuel.gazebosim.org/1.0/OpenRobotics/models/Pine Tree</uri><name>tree_7</name><pose>7.00 -42.00 0 0 0 4.900</pose></include>
+  <include><uri>https://fuel.gazebosim.org/1.0/OpenRobotics/models/Oak tree</uri><name>tree_8</name><pose>-7.00 -28.00 0 0 0 5.600</pose></include>
+  <include><uri>https://fuel.gazebosim.org/1.0/OpenRobotics/models/Pine Tree</uri><name>tree_9</name><pose>7.00 -28.00 0 0 0 6.300</pose></include>
+  <include><uri>https://fuel.gazebosim.org/1.0/OpenRobotics/models/Oak tree</uri><name>tree_10</name><pose>-7.00 -14.00 0 0 0 7.000</pose></include>
+  <include><uri>https://fuel.gazebosim.org/1.0/OpenRobotics/models/Pine Tree</uri><name>tree_11</name><pose>7.00 -14.00 0 0 0 7.700</pose></include>
+  <include><uri>https://fuel.gazebosim.org/1.0/OpenRobotics/models/Oak tree</uri><name>tree_12</name><pose>4.06 14.93 0 0 0 8.400</pose></include>
+  <include><uri>https://fuel.gazebosim.org/1.0/OpenRobotics/models/Pine Tree</uri><name>tree_13</name><pose>14.45 5.55 0 0 0 9.100</pose></include>
+  <include><uri>https://fuel.gazebosim.org/1.0/OpenRobotics/models/Oak tree</uri><name>tree_14</name><pose>13.31 25.17 0 0 0 9.800</pose></include>
+  <include><uri>https://fuel.gazebosim.org/1.0/OpenRobotics/models/Pine Tree</uri><name>tree_15</name><pose>23.70 15.79 0 0 0 10.500</pose></include>
+  <include><uri>https://fuel.gazebosim.org/1.0/OpenRobotics/models/Oak tree</uri><name>tree_16</name><pose>22.56 35.42 0 0 0 11.200</pose></include>
+  <include><uri>https://fuel.gazebosim.org/1.0/OpenRobotics/models/Pine Tree</uri><name>tree_17</name><pose>32.95 26.03 0 0 0 11.900</pose></include>
+  <include><uri>https://fuel.gazebosim.org/1.0/OpenRobotics/models/Oak tree</uri><name>tree_18</name><pose>31.81 45.66 0 0 0 12.600</pose></include>
+  <include><uri>https://fuel.gazebosim.org/1.0/OpenRobotics/models/Pine Tree</uri><name>tree_19</name><pose>42.20 36.27 0 0 0 13.300</pose></include>
+  <include><uri>https://fuel.gazebosim.org/1.0/OpenRobotics/models/Oak tree</uri><name>tree_20</name><pose>-16.83 2.41 0 0 0 14.000</pose></include>
+  <include><uri>https://fuel.gazebosim.org/1.0/OpenRobotics/models/Pine Tree</uri><name>tree_21</name><pose>-9.32 14.22 0 0 0 14.700</pose></include>
+  <include><uri>https://fuel.gazebosim.org/1.0/OpenRobotics/models/Oak tree</uri><name>tree_22</name><pose>-29.91 10.72 0 0 0 15.400</pose></include>
+  <include><uri>https://fuel.gazebosim.org/1.0/OpenRobotics/models/Pine Tree</uri><name>tree_23</name><pose>-22.40 22.53 0 0 0 16.100</pose></include>
+  <include><uri>https://fuel.gazebosim.org/1.0/OpenRobotics/models/Oak tree</uri><name>tree_24</name><pose>-42.99 19.03 0 0 0 16.800</pose></include>
+  <include><uri>https://fuel.gazebosim.org/1.0/OpenRobotics/models/Pine Tree</uri><name>tree_25</name><pose>-35.48 30.85 0 0 0 17.500</pose></include>
+  <include><uri>https://fuel.gazebosim.org/1.0/OpenRobotics/models/Oak tree</uri><name>tree_26</name><pose>-7.16 -14.28 0 0 0 18.200</pose></include>
+  <include><uri>https://fuel.gazebosim.org/1.0/OpenRobotics/models/Pine Tree</uri><name>tree_27</name><pose>-15.66 -3.15 0 0 0 18.900</pose></include>
+  <include><uri>https://fuel.gazebosim.org/1.0/OpenRobotics/models/Oak tree</uri><name>tree_28</name><pose>-18.58 -22.99 0 0 0 19.600</pose></include>
+  <include><uri>https://fuel.gazebosim.org/1.0/OpenRobotics/models/Pine Tree</uri><name>tree_29</name><pose>-27.07 -11.87 0 0 0 20.300</pose></include>
+  <include><uri>https://fuel.gazebosim.org/1.0/OpenRobotics/models/Oak tree</uri><name>tree_30</name><pose>-29.99 -31.71 0 0 0 21.000</pose></include>
+  <include><uri>https://fuel.gazebosim.org/1.0/OpenRobotics/models/Pine Tree</uri><name>tree_31</name><pose>-38.48 -20.58 0 0 0 21.700</pose></include>
+  <include><uri>https://fuel.gazebosim.org/1.0/OpenRobotics/models/Oak tree</uri><name>tree_32</name><pose>14.95 -3.53 0 0 0 22.400</pose></include>
+  <include><uri>https://fuel.gazebosim.org/1.0/OpenRobotics/models/Pine Tree</uri><name>tree_33</name><pose>5.88 -14.19 0 0 0 23.100</pose></include>
+  <include><uri>https://fuel.gazebosim.org/1.0/OpenRobotics/models/Oak tree</uri><name>tree_34</name><pose>25.37 -12.39 0 0 0 23.800</pose></include>
+  <include><uri>https://fuel.gazebosim.org/1.0/OpenRobotics/models/Pine Tree</uri><name>tree_35</name><pose>16.30 -23.05 0 0 0 24.500</pose></include>
+  <include><uri>https://fuel.gazebosim.org/1.0/OpenRobotics/models/Oak tree</uri><name>tree_36</name><pose>35.78 -21.25 0 0 0 25.200</pose></include>
+  <include><uri>https://fuel.gazebosim.org/1.0/OpenRobotics/models/Pine Tree</uri><name>tree_37</name><pose>26.71 -31.92 0 0 0 25.900</pose></include>
+  </world>
+</sdf>

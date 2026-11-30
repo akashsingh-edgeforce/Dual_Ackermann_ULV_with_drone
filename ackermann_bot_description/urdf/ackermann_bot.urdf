@@ -1,0 +1,519 @@
+<?xml version="1.0"?>
+<!--
+  Ackermann UGV "vehicle_blue" (URDF)  -  4WD, steering joint on ALL four wheels.
+  Rear steering is optional: the ROS controller (next step) either holds the rear angles at 0
+  (front Ackermann) or drives them opposite to the front (dual Ackermann).
+
+  Frames (REP-103/105): base_link = x forward, y left, z up, at wheel-axle height, mid-wheelbase.
+  Sensor frames are FIXED joints of base_link, so robot_state_publisher publishes their static TF:
+    lidar_link, camera_link -> camera_link_optical, imu_link, gps_link
+  The wheel / steering joints are movable: their TFs appear once /joint_states is available.
+
+  Wheel clearance: wheel_base 0.60 m, track 0.42 m, wheel radius 0.14 m. Wheels, even at full lock
+  (0.6 rad, front AND rear), stay inside the 0.92 x 0.70 m deck outline and under the deck.
+
+  Gazebo (Fortress) reads this file directly (URDF -> SDF conversion), see the <gazebo> tags.
+  Gazebo topics:
+    /vehicle_blue/wheel/<front_left|front_right|rear_left|rear_right>/cmd_vel   wheel speed [rad/s], + = forward
+    /vehicle_blue/steering/<front_left|...>/cmd_pos                             steering angle [rad], + = left
+    /model/vehicle_blue/odometry, /model/vehicle_blue/tf                        ground-truth odom -> base_link
+    /vehicle_blue/joint_states
+  Sensors: /lidar/points, /camera/image_raw, /camera/camera_info, /imu/data, /gps/fix
+-->
+<robot name="vehicle_blue">
+
+  <material name="deck"><color rgba="0.92 0.92 0.95 1"/></material>
+  <material name="belly"><color rgba="0.15 0.15 0.18 1"/></material>
+  <material name="rail"><color rgba="0.6 0.6 0.65 1"/></material>
+  <material name="black"><color rgba="0.05 0.05 0.05 1"/></material>
+  <material name="tyre"><color rgba="0.08 0.08 0.08 1"/></material>
+  <material name="knuckle"><color rgba="0.8 0.8 0.8 1"/></material>
+  <material name="mast"><color rgba="0.3 0.3 0.3 1"/></material>
+  <material name="gps_orange"><color rgba="0.9 0.5 0.1 1"/></material>
+
+  <!-- ===== body: deck (wheels go under it), narrow centre body, rails, bumper, lidar mast ===== -->
+  <link name="base_link">
+    <inertial>
+      <origin xyz="0 0 0.12" rpy="0 0 0"/>
+      <mass value="15"/>
+      <inertia ixx="0.725" ixy="0" ixz="0" iyy="1.17" iyz="0" izz="1.67"/>
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0.22" rpy="0 0 0"/>
+      <geometry><box size="0.92 0.7 0.1"/></geometry>
+      <material name="deck"/>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0.22" rpy="0 0 0"/>
+      <geometry><box size="0.92 0.7 0.1"/></geometry>
+    </collision>
+    <visual>
+      <origin xyz="0 0 0.07" rpy="0 0 0"/>
+      <geometry><box size="0.7 0.4 0.2"/></geometry>
+      <material name="belly"/>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0.07" rpy="0 0 0"/>
+      <geometry><box size="0.6 0.24 0.2"/></geometry>
+    </collision>
+    <visual>
+      <origin xyz="0 0.3 0.2775" rpy="0 0 0"/>
+      <geometry><box size="0.84 0.02 0.015"/></geometry>
+      <material name="rail"/>
+    </visual>
+    <visual>
+      <origin xyz="0 -0.3 0.2775" rpy="0 0 0"/>
+      <geometry><box size="0.84 0.02 0.015"/></geometry>
+      <material name="rail"/>
+    </visual>
+    <visual>
+      <origin xyz="0.465 0 0.18" rpy="0 0 0"/>
+      <geometry><box size="0.02 0.66 0.03"/></geometry>
+      <material name="black"/>
+    </visual>
+    <visual>
+      <origin xyz="0.3 0 0.3625" rpy="0 0 0"/>
+      <geometry><cylinder radius="0.012" length="0.185"/></geometry>
+      <material name="mast"/>
+    </visual>
+  </link>
+
+  <!-- ===== wheels (all four driven) and steering knuckles (all four steerable) ===== -->
+  <link name="front_left_wheel_steering_link">
+    <inertial>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <mass value="0.2"/>
+      <inertia ixx="0.0005" ixy="0" ixz="0" iyy="0.0005" iyz="0" izz="0.0005"/>
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry><cylinder radius="0.012" length="0.04"/></geometry>
+      <material name="knuckle"/>
+    </visual>
+  </link>
+
+  <link name="front_left_wheel">
+    <inertial>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <mass value="1.0"/>
+      <inertia ixx="0.00558" ixy="0" ixz="0" iyy="0.00558" iyz="0" izz="0.00980"/>
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry><cylinder radius="0.14" length="0.09"/></geometry>
+      <material name="tyre"/>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry><cylinder radius="0.14" length="0.09"/></geometry>
+    </collision>
+  </link>
+  <!-- wheel friction: mu1 along fdir1 (the wheel axle, sideways), mu2 across it (rolling) -->
+  <gazebo reference="front_left_wheel"><mu1>0.8</mu1><mu2>1.0</mu2><fdir1>0 0 1</fdir1></gazebo>
+
+  <!-- steering: vertical axis through the wheel centre, + = turn left -->
+  <joint name="front_left_wheel_steering_joint" type="revolute">
+    <parent link="base_link"/>
+    <child link="front_left_wheel_steering_link"/>
+    <origin xyz="0.3 0.28 0" rpy="0 0 0"/>
+    <axis xyz="0 0 1"/>
+    <limit lower="-0.6" upper="0.6" effort="25" velocity="3.0"/>
+    <dynamics damping="0.3" friction="0.1"/>
+  </joint>
+
+  <!-- wheel spin: the wheel frame is rotated -90 deg about x so its z axis (joint axis and
+       cylinder axis) points along +y; positive speed = rolling forward (+x) -->
+  <joint name="front_left_wheel_joint" type="continuous">
+    <parent link="front_left_wheel_steering_link"/>
+    <child link="front_left_wheel"/>
+    <origin xyz="0 0 0" rpy="-1.5707963 0 0"/>
+    <axis xyz="0 0 1"/>
+    <dynamics damping="0.3" friction="0.1"/>
+  </joint>
+  <link name="front_right_wheel_steering_link">
+    <inertial>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <mass value="0.2"/>
+      <inertia ixx="0.0005" ixy="0" ixz="0" iyy="0.0005" iyz="0" izz="0.0005"/>
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry><cylinder radius="0.012" length="0.04"/></geometry>
+      <material name="knuckle"/>
+    </visual>
+  </link>
+
+  <link name="front_right_wheel">
+    <inertial>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <mass value="1.0"/>
+      <inertia ixx="0.00558" ixy="0" ixz="0" iyy="0.00558" iyz="0" izz="0.00980"/>
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry><cylinder radius="0.14" length="0.09"/></geometry>
+      <material name="tyre"/>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry><cylinder radius="0.14" length="0.09"/></geometry>
+    </collision>
+  </link>
+  <!-- wheel friction: mu1 along fdir1 (the wheel axle, sideways), mu2 across it (rolling) -->
+  <gazebo reference="front_right_wheel"><mu1>0.8</mu1><mu2>1.0</mu2><fdir1>0 0 1</fdir1></gazebo>
+
+  <!-- steering: vertical axis through the wheel centre, + = turn left -->
+  <joint name="front_right_wheel_steering_joint" type="revolute">
+    <parent link="base_link"/>
+    <child link="front_right_wheel_steering_link"/>
+    <origin xyz="0.3 -0.28 0" rpy="0 0 0"/>
+    <axis xyz="0 0 1"/>
+    <limit lower="-0.6" upper="0.6" effort="25" velocity="3.0"/>
+    <dynamics damping="0.3" friction="0.1"/>
+  </joint>
+
+  <!-- wheel spin: the wheel frame is rotated -90 deg about x so its z axis (joint axis and
+       cylinder axis) points along +y; positive speed = rolling forward (+x) -->
+  <joint name="front_right_wheel_joint" type="continuous">
+    <parent link="front_right_wheel_steering_link"/>
+    <child link="front_right_wheel"/>
+    <origin xyz="0 0 0" rpy="-1.5707963 0 0"/>
+    <axis xyz="0 0 1"/>
+    <dynamics damping="0.3" friction="0.0"/>
+  </joint>
+  <link name="rear_left_wheel_steering_link">
+    <inertial>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <mass value="0.2"/>
+      <inertia ixx="0.0005" ixy="0" ixz="0" iyy="0.0005" iyz="0" izz="0.0005"/>
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry><cylinder radius="0.012" length="0.04"/></geometry>
+      <material name="knuckle"/>
+    </visual>
+  </link>
+
+  <link name="rear_left_wheel">
+    <inertial>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <mass value="1.0"/>
+      <inertia ixx="0.00558" ixy="0" ixz="0" iyy="0.00558" iyz="0" izz="0.00980"/>
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry><cylinder radius="0.14" length="0.09"/></geometry>
+      <material name="tyre"/>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry><cylinder radius="0.14" length="0.09"/></geometry>
+    </collision>
+  </link>
+  <!-- wheel friction: mu1 along fdir1 (the wheel axle, sideways), mu2 across it (rolling) -->
+  <gazebo reference="rear_left_wheel"><mu1>0.8</mu1><mu2>1.0</mu2><fdir1>0 0 1</fdir1></gazebo>
+
+  <!-- steering: vertical axis through the wheel centre, + = turn left -->
+  <joint name="rear_left_wheel_steering_joint" type="revolute">
+    <parent link="base_link"/>
+    <child link="rear_left_wheel_steering_link"/>
+    <origin xyz="-0.3 0.28 0" rpy="0 0 0"/>
+    <axis xyz="0 0 1"/>
+    <limit lower="-0.6" upper="0.6" effort="25" velocity="3.0"/>
+    <dynamics damping="0.3" friction="0.1"/>
+  </joint>
+
+  <!-- wheel spin: the wheel frame is rotated -90 deg about x so its z axis (joint axis and
+       cylinder axis) points along +y; positive speed = rolling forward (+x) -->
+  <joint name="rear_left_wheel_joint" type="continuous">
+    <parent link="rear_left_wheel_steering_link"/>
+    <child link="rear_left_wheel"/>
+    <origin xyz="0 0 0" rpy="-1.5707963 0 0"/>
+    <axis xyz="0 0 1"/>
+    <dynamics damping="0.3" friction="0.0"/>
+  </joint>
+  <link name="rear_right_wheel_steering_link">
+    <inertial>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <mass value="0.2"/>
+      <inertia ixx="0.0005" ixy="0" ixz="0" iyy="0.0005" iyz="0" izz="0.0005"/>
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry><cylinder radius="0.012" length="0.04"/></geometry>
+      <material name="knuckle"/>
+    </visual>
+  </link>
+
+  <link name="rear_right_wheel">
+    <inertial>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <mass value="1.0"/>
+      <inertia ixx="0.00558" ixy="0" ixz="0" iyy="0.00558" iyz="0" izz="0.00980"/>
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry><cylinder radius="0.14" length="0.09"/></geometry>
+      <material name="tyre"/>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry><cylinder radius="0.14" length="0.09"/></geometry>
+    </collision>
+  </link>
+  <!-- wheel friction: mu1 along fdir1 (the wheel axle, sideways), mu2 across it (rolling) -->
+  <gazebo reference="rear_right_wheel"><mu1>0.8</mu1><mu2>1.0</mu2><fdir1>0 0 1</fdir1></gazebo>
+
+  <!-- steering: vertical axis through the wheel centre, + = turn left -->
+  <joint name="rear_right_wheel_steering_joint" type="revolute">
+    <parent link="base_link"/>
+    <child link="rear_right_wheel_steering_link"/>
+    <origin xyz="-0.3 -0.28 0" rpy="0 0 0"/>
+    <axis xyz="0 0 1"/>
+    <limit lower="-0.6" upper="0.6" effort="25" velocity="3.0"/>
+    <dynamics damping="0.3" friction="0.1"/>
+  </joint>
+
+  <!-- wheel spin: the wheel frame is rotated -90 deg about x so its z axis (joint axis and
+       cylinder axis) points along +y; positive speed = rolling forward (+x) -->
+  <joint name="rear_right_wheel_joint" type="continuous">
+    <parent link="rear_right_wheel_steering_link"/>
+    <child link="rear_right_wheel"/>
+    <origin xyz="0 0 0" rpy="-1.5707963 0 0"/>
+    <axis xyz="0 0 1"/>
+    <dynamics damping="0.3" friction="0.0"/>
+  </joint>
+
+  <!-- ===== sensors: fixed joints -> static TF from robot_state_publisher ===== -->
+  <!-- RGB camera on the front face; camera_link is x-forward, camera_link_optical is z-forward (REP-103) -->
+  <link name="camera_link">
+    <inertial>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <mass value="0.05"/>
+      <inertia ixx="0.0002" ixy="0" ixz="0" iyy="0.0002" iyz="0" izz="0.0002"/>
+    </inertial>
+    <visual>
+      <origin xyz="0.005 0 0" rpy="0 0 0"/>
+      <geometry><box size="0.03 0.08 0.03"/></geometry>
+      <material name="black"/>
+    </visual>
+  </link>
+  <joint name="camera_joint" type="fixed">
+    <parent link="base_link"/>
+    <child link="camera_link"/>
+    <origin xyz="0.47 0 0.24" rpy="0 0 0"/>
+  </joint>
+  <gazebo reference="camera_joint"><preserveFixedJoint>true</preserveFixedJoint></gazebo>
+  <link name="camera_link_optical">
+    <inertial>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <mass value="0.001"/>
+      <inertia ixx="0.0002" ixy="0" ixz="0" iyy="0.0002" iyz="0" izz="0.0002"/>
+    </inertial>
+  </link>
+  <joint name="camera_optical_joint" type="fixed">
+    <parent link="camera_link"/>
+    <child link="camera_link_optical"/>
+    <origin xyz="0 0 0" rpy="-1.5707963 0 -1.5707963"/>
+  </joint>
+  <gazebo reference="camera_optical_joint"><preserveFixedJoint>true</preserveFixedJoint></gazebo>
+
+  <!-- 3D lidar on a mast: centre line, between the front wheels. The height keeps every ray off the
+       robot's own deck and rails (checked numerically for +-15 deg). -->
+  <link name="lidar_link">
+    <inertial>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <mass value="0.3"/>
+      <inertia ixx="0.0002" ixy="0" ixz="0" iyy="0.0002" iyz="0" izz="0.0002"/>
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry><cylinder radius="0.05" length="0.09"/></geometry>
+      <material name="black"/>
+    </visual>
+  </link>
+  <joint name="lidar_joint" type="fixed">
+    <parent link="base_link"/>
+    <child link="lidar_link"/>
+    <origin xyz="0.3 0 0.5" rpy="0 0 0"/>
+  </joint>
+  <gazebo reference="lidar_joint"><preserveFixedJoint>true</preserveFixedJoint></gazebo>
+
+  <!-- IMU at the vehicle centre (inside the centre body) -->
+  <link name="imu_link">
+    <inertial>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <mass value="0.02"/>
+      <inertia ixx="0.0002" ixy="0" ixz="0" iyy="0.0002" iyz="0" izz="0.0002"/>
+    </inertial>
+  </link>
+  <joint name="imu_joint" type="fixed">
+    <parent link="base_link"/>
+    <child link="imu_link"/>
+    <origin xyz="0 0 0.12" rpy="0 0 0"/>
+  </joint>
+  <gazebo reference="imu_joint"><preserveFixedJoint>true</preserveFixedJoint></gazebo>
+
+  <!-- GPS puck on top of the deck, directly above the IMU -->
+  <link name="gps_link">
+    <inertial>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <mass value="0.05"/>
+      <inertia ixx="0.0002" ixy="0" ixz="0" iyy="0.0002" iyz="0" izz="0.0002"/>
+    </inertial>
+    <visual>
+      <origin xyz="0 0 -0.015" rpy="0 0 0"/>
+      <geometry><cylinder radius="0.04" length="0.03"/></geometry>
+      <material name="gps_orange"/>
+    </visual>
+  </link>
+  <joint name="gps_joint" type="fixed">
+    <parent link="base_link"/>
+    <child link="gps_link"/>
+    <origin xyz="0 0 0.3" rpy="0 0 0"/>
+  </joint>
+  <gazebo reference="gps_joint"><preserveFixedJoint>true</preserveFixedJoint></gazebo>
+
+  <!-- ===================== Gazebo (Fortress) ===================== -->
+  <gazebo reference="camera_link">
+    <sensor name="camera" type="camera">
+      <topic>/camera/image_raw</topic>
+      <ignition_frame_id>camera_link_optical</ignition_frame_id>
+      <update_rate>30</update_rate>
+      <always_on>true</always_on>
+      <visualize>false</visualize>
+      <camera>
+        <horizontal_fov>1.047</horizontal_fov>
+        <image><width>640</width><height>480</height><format>R8G8B8</format></image>
+        <clip><near>0.05</near><far>30</far></clip>
+        <noise><type>gaussian</type><mean>0.0</mean><stddev>0.007</stddev></noise>
+      </camera>
+    </sensor>
+  </gazebo>
+
+  <gazebo reference="lidar_link">
+    <sensor name="lidar" type="gpu_lidar">
+      <topic>/lidar</topic>
+      <ignition_frame_id>lidar_link</ignition_frame_id>
+      <update_rate>10</update_rate>
+      <always_on>true</always_on>
+      <visualize>false</visualize>
+      <lidar>
+        <scan>
+          <horizontal><samples>720</samples><resolution>1</resolution><min_angle>-1.57</min_angle><max_angle>1.57</max_angle></horizontal>
+          <vertical><samples>32</samples><resolution>1</resolution><min_angle>-0.50</min_angle><max_angle>0.2618</max_angle></vertical>
+        </scan>
+        <range><min>0.02</min><max>10.0</max><resolution>0.01</resolution></range>
+        <noise><type>gaussian</type><mean>0.0</mean><stddev>0.01</stddev></noise>
+      </lidar>
+    </sensor>
+  </gazebo>
+
+  <gazebo reference="imu_link">
+    <sensor name="imu" type="imu">
+      <topic>/imu/data</topic>
+      <ignition_frame_id>imu_link</ignition_frame_id>
+      <update_rate>100</update_rate>
+      <always_on>true</always_on>
+      <visualize>false</visualize>
+      <imu>
+        <angular_velocity>
+          <x><noise type="gaussian"><mean>0</mean><stddev>0.0002</stddev></noise></x>
+          <y><noise type="gaussian"><mean>0</mean><stddev>0.0002</stddev></noise></y>
+          <z><noise type="gaussian"><mean>0</mean><stddev>0.0002</stddev></noise></z>
+        </angular_velocity>
+        <linear_acceleration>
+          <x><noise type="gaussian"><mean>0</mean><stddev>0.017</stddev></noise></x>
+          <y><noise type="gaussian"><mean>0</mean><stddev>0.017</stddev></noise></y>
+          <z><noise type="gaussian"><mean>0</mean><stddev>0.017</stddev></noise></z>
+        </linear_acceleration>
+      </imu>
+    </sensor>
+  </gazebo>
+
+  <gazebo reference="gps_link">
+    <sensor name="gps" type="navsat">
+      <topic>/gps/fix</topic>
+      <ignition_frame_id>gps_link</ignition_frame_id>
+      <update_rate>10</update_rate>
+      <always_on>true</always_on>
+    </sensor>
+  </gazebo>
+
+  <!-- model-level Gazebo systems: wheel speed (velocity) and steering angle (position PID),
+       ground-truth odometry odom -> base_link, joint states -->
+  <gazebo>
+    <plugin filename="ignition-gazebo-joint-controller-system" name="gz::sim::systems::JointController">
+      <joint_name>front_left_wheel_joint</joint_name>
+      <topic>/vehicle_blue/wheel/front_left/cmd_vel</topic>
+    </plugin>
+    <plugin filename="ignition-gazebo-joint-controller-system" name="gz::sim::systems::JointController">
+      <joint_name>front_right_wheel_joint</joint_name>
+      <topic>/vehicle_blue/wheel/front_right/cmd_vel</topic>
+    </plugin>
+    <plugin filename="ignition-gazebo-joint-controller-system" name="gz::sim::systems::JointController">
+      <joint_name>rear_left_wheel_joint</joint_name>
+      <topic>/vehicle_blue/wheel/rear_left/cmd_vel</topic>
+    </plugin>
+    <plugin filename="ignition-gazebo-joint-controller-system" name="gz::sim::systems::JointController">
+      <joint_name>rear_right_wheel_joint</joint_name>
+      <topic>/vehicle_blue/wheel/rear_right/cmd_vel</topic>
+    </plugin>
+    <plugin filename="ignition-gazebo-joint-position-controller-system" name="gz::sim::systems::JointPositionController">
+      <joint_name>front_left_wheel_steering_joint</joint_name>
+      <topic>/vehicle_blue/steering/front_left/cmd_pos</topic>
+      <p_gain>20</p_gain>
+      <i_gain>1</i_gain>
+      <d_gain>0.6</d_gain>
+      <i_max>3</i_max>
+      <i_min>-3</i_min>
+      <cmd_max>25</cmd_max>
+      <cmd_min>-25</cmd_min>
+    </plugin>
+    <plugin filename="ignition-gazebo-joint-position-controller-system" name="gz::sim::systems::JointPositionController">
+      <joint_name>front_right_wheel_steering_joint</joint_name>
+      <topic>/vehicle_blue/steering/front_right/cmd_pos</topic>
+      <p_gain>20</p_gain>
+      <i_gain>1</i_gain>
+      <d_gain>0.6</d_gain>
+      <i_max>3</i_max>
+      <i_min>-3</i_min>
+      <cmd_max>25</cmd_max>
+      <cmd_min>-25</cmd_min>
+    </plugin>
+    <plugin filename="ignition-gazebo-joint-position-controller-system" name="gz::sim::systems::JointPositionController">
+      <joint_name>rear_left_wheel_steering_joint</joint_name>
+      <topic>/vehicle_blue/steering/rear_left/cmd_pos</topic>
+      <p_gain>20</p_gain>
+      <i_gain>1</i_gain>
+      <d_gain>0.6</d_gain>
+      <i_max>3</i_max>
+      <i_min>-3</i_min>
+      <cmd_max>25</cmd_max>
+      <cmd_min>-25</cmd_min>
+    </plugin>
+    <plugin filename="ignition-gazebo-joint-position-controller-system" name="gz::sim::systems::JointPositionController">
+      <joint_name>rear_right_wheel_steering_joint</joint_name>
+      <topic>/vehicle_blue/steering/rear_right/cmd_pos</topic>
+      <p_gain>20</p_gain>
+      <i_gain>1</i_gain>
+      <d_gain>0.6</d_gain>
+      <i_max>3</i_max>
+      <i_min>-3</i_min>
+      <cmd_max>25</cmd_max>
+      <cmd_min>-25</cmd_min>
+    </plugin>
+    <plugin filename="ignition-gazebo-odometry-publisher-system" name="gz::sim::systems::OdometryPublisher">
+      <odom_frame>odom</odom_frame>
+      <robot_base_frame>base_link</robot_base_frame>
+      <odom_publish_frequency>50</odom_publish_frequency>
+      <odom_topic>/model/vehicle_blue/odometry</odom_topic>
+      <tf_topic>/model/vehicle_blue/tf</tf_topic>
+      <dimensions>2</dimensions>
+    </plugin>
+    <plugin filename="ignition-gazebo-joint-state-publisher-system" name="gz::sim::systems::JointStatePublisher">
+      <topic>/vehicle_blue/joint_states</topic>
+    </plugin>
+  </gazebo>
+
+</robot>
